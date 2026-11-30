@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 375" width="600" height="375">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="weldingGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <radialGradient id="spark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#67e8f9"/>
+      <stop offset="80%" stop-color="#0284c7" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Workshop background -->
+  <rect width="600" height="375" fill="url(#bg)"/>
+
+  <!-- Workshop shelves and tools -->
+  <rect x="50" y="80" width="180" height="15" fill="#334155"/>
+  <rect x="50" y="140" width="180" height="15" fill="#334155"/>
+  <rect x="50" y="80" width="10" height="200" fill="#475569"/>
+  <rect x="220" y="80" width="10" height="200" fill="#475569"/>
+
+  <!-- Tools on shelves -->
+  <rect x="70" y="55" width="25" height="25" fill="#64748b" rx="3"/>
+  <rect x="110" y="65" width="40" height="15" fill="#94a3b8" rx="2"/>
+  <rect x="165" y="50" width="30" height="30" fill="#64748b" rx="4"/>
+  <rect x="80" y="120" width="50" height="20" fill="#475569" rx="2"/>
+  <rect x="145" y="115" width="35" height="25" fill="#94a3b8" rx="2"/>
+
+  <!-- Metal workbench table -->
+  <rect x="250" y="240" width="320" height="20" fill="#475569" rx="2"/>
+  <rect x="270" y="260" width="20" height="115" fill="#334155"/>
+  <rect x="530" y="260" width="20" height="115" fill="#334155"/>
+
+  <!-- Metal workpiece on table -->
+  <rect x="320" y="215" width="180" height="25" fill="#64748b" rx="2"/>
+
+  <!-- Craftsman / Welder figure -->
+  <g transform="translate(310, 100)">
+    <!-- Body/Work Jacket -->
+    <path d="M50 85 L110 85 L125 180 L35 180 Z" fill="#1e3a8a"/>
+    <!-- Apron -->
+    <path d="M60 95 L100 95 L108 175 L52 175 Z" fill="#78350f"/>
+    <!-- Head with Welding Helmet -->
+    <path d="M55 40 Q 80 20 105 40 L108 75 Q 80 85 52 75 Z" fill="#0f172a"/>
+    <!-- Helmet Shield Glass (reflecting light) -->
+    <rect x="68" y="48" width="35" height="16" rx="4" fill="#38bdf8" opacity="0.9"/>
+    <!-- Arms holding torch -->
+    <path d="M50 100 L30 135 L45 145 L65 115 Z" fill="#78350f"/>
+    <path d="M110 100 L115 130 L100 135 L95 115 Z" fill="#78350f"/>
+    <!-- Welding Torch handle -->
+    <rect x="20" y="132" width="40" height="8" rx="2" fill="#475569" transform="rotate(35 20 132)"/>
+    <line x1="32" y1="140" x2="52" y2="155" stroke="#f59e0b" stroke-width="4"/>
+  </g>
+
+  <!-- Welding spark & light glow -->
+  <circle cx="365" cy="225" r="70" fill="url(#spark)"/>
+  <circle cx="365" cy="225" r="15" fill="#ffffff"/>
+
+  <!-- Flying Sparks -->
+  <g stroke="#fef08a" stroke-width="2" stroke-linecap="round">
+    <line x1="365" y1="225" x2="340" y2="190"/>
+    <line x1="365" y1="225" x2="385" y2="185"/>
+    <line x1="365" y1="225" x2="395" y2="210"/>
+    <line x1="365" y1="225" x2="330" y2="235"/>
+    <line x1="365" y1="225" x2="350" y2="260"/>
+    <line x1="365" y1="225" x2="380" y2="255"/>
+    <line x1="365" y1="225" x2="410" y2="240"/>
+    <line x1="365" y1="225" x2="320" y2="210"/>
+  </g>
+</svg>
+
