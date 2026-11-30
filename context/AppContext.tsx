@@ -61,7 +61,7 @@ interface AppContextType {
   donations: DonationItem[];
   vouchers: Voucher[];
   logoutDonatur: () => void;
-  loginDonatur: () => void;
+  loginDonatur: (profile?: { name?: string; email?: string }) => void;
   logoutPenerima: () => void;
   loginPenerima: () => void;
   addDonation: (campaignId: string, amount: number, method: "QRIS" | "E-wallet" | "Virtual account") => DonationItem;
@@ -211,7 +211,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       email: "sari.wulandari@email.com",
       role: "donatur",
       totalDonation: 218000, // Kind Voice (Rp100.001 - Rp350.000)
-      isLoggedIn: true,
+      isLoggedIn: false,
     };
   });
 
@@ -248,8 +248,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   };
 
-  const loginDonatur = () => {
-    const updatedUser = { ...user, isLoggedIn: true, role: "donatur" as const };
+  const loginDonatur = (profile?: { name?: string; email?: string }) => {
+    const updatedUser: UserProfile = {
+      ...user,
+      name: profile?.name || user.name,
+      email: profile?.email || user.email,
+      isLoggedIn: true,
+      role: "donatur",
+    };
     setUser(updatedUser);
     setLoggedOutNotice(null);
     try {

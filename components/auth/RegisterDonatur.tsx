@@ -4,11 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import OtpInput from "./OtpInput";
+import { useApp } from "@/context/AppContext";
 
 type RegisterStep = "form" | "otp" | "success" | "already_registered";
 
 export default function RegisterDonatur() {
   const router = useRouter();
+  const { loginDonatur } = useApp();
   const searchParams = useSearchParams();
   const fromDonasi = searchParams.get("from") === "donasi";
 
@@ -98,6 +100,7 @@ export default function RegisterDonatur() {
         setErrors({ otp: "Kode OTP salah atau sudah kedaluwarsa." });
       } else {
         setErrors({});
+        loginDonatur({ name: name.trim(), email: identifier.trim() });
         setStep("success");
       }
     }, 400);

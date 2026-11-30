@@ -4,11 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import OtpInput from "./OtpInput";
+import { useApp } from "@/context/AppContext";
 
 type LoginStep = "form" | "otp" | "rate_limited" | "not_registered" | "success";
 
 export default function LoginDonatur() {
   const router = useRouter();
+  const { loginDonatur } = useApp();
   const searchParams = useSearchParams();
   const fromDonasi = searchParams.get("from") === "donasi";
   const initialIdent = searchParams.get("ident") || "";
@@ -105,6 +107,7 @@ export default function LoginDonatur() {
         }
       } else {
         setOtpError(null);
+        loginDonatur({ email: identifier.trim() });
         setStep("success");
       }
     }, 400);
