@@ -1,24 +1,19 @@
-"use client";
+import React, { Suspense } from "react";
+import PaymentClient from "./PaymentClient";
 
-import React, { Suspense, use } from "react";
-import { useSearchParams } from "next/navigation";
-import PaymentMethod from "@/components/donation/PaymentMethod";
-
-function PaymentContent({ id }: { id: string }) {
-  const searchParams = useSearchParams();
-  const amountStr = searchParams.get("amount") || "50000";
-  const amount = parseInt(amountStr, 10) || 50000;
-
-  return <PaymentMethod campaignId={id} amount={amount} />;
+interface PageProps {
+  params: Promise<{ id: string }>;
 }
 
-export default function PembayaranPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = use(params);
+export async function generateStaticParams() {
+  return [
+    { id: "bu-siti" },
+    { id: "pak-karto" },
+    { id: "perahu-darma" },
+  ];
+}
 
+export default function PembayaranPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
@@ -27,7 +22,7 @@ export default function PembayaranPage({
         </div>
       }
     >
-      <PaymentContent id={id} />
+      <PaymentClient params={params} />
     </Suspense>
   );
 }

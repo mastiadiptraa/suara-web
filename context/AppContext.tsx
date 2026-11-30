@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 export interface Campaign {
   id: string;
@@ -199,45 +199,36 @@ const defaultVouchers: Voucher[] = [
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<UserProfile>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("suara_user");
-        if (saved) return JSON.parse(saved);
-      } catch {}
-    }
-    return {
-      name: "Sari Wulandari",
-      email: "sari.wulandari@email.com",
-      role: "donatur",
-      totalDonation: 218000, // Kind Voice (Rp100.001 - Rp350.000)
-      isLoggedIn: false,
-    };
+  const [user, setUser] = useState<UserProfile>({
+    name: "Sari Wulandari",
+    email: "sari.wulandari@email.com",
+    role: "donatur",
+    totalDonation: 218000, // Kind Voice (Rp100.001 - Rp350.000)
+    isLoggedIn: false,
   });
 
-  const [campaigns, setCampaigns] = useState<Campaign[]>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("suara_campaigns");
-        if (saved) return JSON.parse(saved);
-      } catch {}
-    }
-    return defaultCampaigns;
-  });
-
-  const [donations, setDonations] = useState<DonationItem[]>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("suara_donations");
-        if (saved) return JSON.parse(saved);
-      } catch {}
-    }
-    return defaultDonations;
-  });
-
+  const [campaigns, setCampaigns] = useState<Campaign[]>(defaultCampaigns);
+  const [donations, setDonations] = useState<DonationItem[]>(defaultDonations);
   const [vouchers, setVouchers] = useState<Voucher[]>(defaultVouchers);
   const [penerimaDraftsCount, setPenerimaDraftsCount] = useState<number>(2);
   const [loggedOutNotice, setLoggedOutNotice] = useState<string | null>(null);
+
+  // Safely hydrate from localStorage on the client after mount without blocking SSR prerendering
+  useEffect(() => {
+    const syncFromStorage = () => {
+      try {
+        const savedUser = localStorage.getItem("suara_user");
+        if (savedUser) setUser(JSON.parse(savedUser));
+        const savedCampaigns = localStorage.getItem("suara_campaigns");
+        if (savedCampaigns) setCampaigns(JSON.parse(savedCampaigns));
+        const savedDonations = localStorage.getItem("suara_donations");
+        if (savedDonations) setDonations(JSON.parse(savedDonations));
+      } catch {}
+    };
+
+    const timer = setTimeout(syncFromStorage, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const logoutDonatur = () => {
     const updatedUser = { ...user, isLoggedIn: false };

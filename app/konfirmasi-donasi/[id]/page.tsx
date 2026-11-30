@@ -1,33 +1,19 @@
-"use client";
+import React, { Suspense } from "react";
+import ConfirmationClient from "./ConfirmationClient";
 
-import React, { Suspense, use } from "react";
-import { useSearchParams } from "next/navigation";
-import DonationConfirmation from "@/components/donation/DonationConfirmation";
-
-function ConfirmationContent({ id }: { id: string }) {
-  const searchParams = useSearchParams();
-  const txId = searchParams.get("tx") || undefined;
-  const amountStr = searchParams.get("amount");
-  const amount = amountStr ? parseInt(amountStr, 10) : undefined;
-  const method = searchParams.get("method") || undefined;
-
-  return (
-    <DonationConfirmation
-      campaignId={id}
-      txId={txId}
-      amount={amount}
-      method={method}
-    />
-  );
+interface PageProps {
+  params: Promise<{ id: string }>;
 }
 
-export default function KonfirmasiPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = use(params);
+export async function generateStaticParams() {
+  return [
+    { id: "bu-siti" },
+    { id: "pak-karto" },
+    { id: "perahu-darma" },
+  ];
+}
 
+export default function KonfirmasiPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
@@ -36,7 +22,7 @@ export default function KonfirmasiPage({
         </div>
       }
     >
-      <ConfirmationContent id={id} />
+      <ConfirmationClient params={params} />
     </Suspense>
   );
 }

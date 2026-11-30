@@ -1,25 +1,19 @@
-"use client";
+import React, { Suspense } from "react";
+import StatusClient from "./StatusClient";
 
-import React, { Suspense, use } from "react";
-import { useSearchParams } from "next/navigation";
-import PaymentStatus from "@/components/donation/PaymentStatus";
-
-function StatusContent({ id }: { id: string }) {
-  const searchParams = useSearchParams();
-  const amountStr = searchParams.get("amount") || "50000";
-  const amount = parseInt(amountStr, 10) || 50000;
-  const method = (searchParams.get("method") as "QRIS" | "E-wallet" | "Virtual account") || "QRIS";
-
-  return <PaymentStatus campaignId={id} amount={amount} method={method} />;
+interface PageProps {
+  params: Promise<{ id: string }>;
 }
 
-export default function StatusPembayaranPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = use(params);
+export async function generateStaticParams() {
+  return [
+    { id: "bu-siti" },
+    { id: "pak-karto" },
+    { id: "perahu-darma" },
+  ];
+}
 
+export default function StatusPembayaranPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
@@ -28,7 +22,7 @@ export default function StatusPembayaranPage({
         </div>
       }
     >
-      <StatusContent id={id} />
+      <StatusClient params={params} />
     </Suspense>
   );
 }
