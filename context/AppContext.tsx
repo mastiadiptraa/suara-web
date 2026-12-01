@@ -91,7 +91,7 @@ const defaultCampaigns: Campaign[] = [
     collectedAmount: 13450000,
     targetAmount: 21100000,
     daysLeft: 18,
-    image: "/images/bu-siti.jpg",
+    image: "/images/campaign-bu-siti.png",
     ownerName: "Bu Siti",
     ownerRole: "Pemilik warung · penerima manfaat terverifikasi",
     businessCondition:
@@ -123,7 +123,7 @@ const defaultCampaigns: Campaign[] = [
     collectedAmount: 8750000,
     targetAmount: 18000000,
     daysLeft: 12,
-    image: "/images/pak-syamsul.svg",
+    image: "/images/campaign-pak-darma.png",
     ownerName: "Pak Darma",
     ownerRole: "Nelayan tangkap · penerima manfaat terverifikasi",
     businessCondition:
@@ -137,7 +137,7 @@ const defaultDonations: DonationItem[] = [
     id: "SUARA-20261105-0048",
     campaignId: "bu-siti",
     campaignTitle: "Warung Sembako Bu Siti",
-    campaignImage: "/images/bu-siti.jpg",
+    campaignImage: "/images/campaign-bu-siti.png",
     amount: 50000,
     method: "QRIS",
     date: "5 Nov 2026, 19.42 WIB",
@@ -157,7 +157,7 @@ const defaultDonations: DonationItem[] = [
     id: "SUARA-20261020-0092",
     campaignId: "perahu-darma",
     campaignTitle: "Perahu Jaring Pak Darma",
-    campaignImage: "/images/pak-syamsul.svg",
+    campaignImage: "/images/campaign-pak-darma.png",
     amount: 75000,
     method: "Virtual account",
     date: "20 Okt 2026, 09.15 WIB",
@@ -220,7 +220,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const savedUser = localStorage.getItem("suara_user");
         if (savedUser) setUser(JSON.parse(savedUser));
         const savedCampaigns = localStorage.getItem("suara_campaigns");
-        if (savedCampaigns) setCampaigns(JSON.parse(savedCampaigns));
+        if (savedCampaigns) {
+          const parsedCampaigns: Campaign[] = JSON.parse(savedCampaigns);
+          const syncedCampaigns = parsedCampaigns.map((item) => {
+            const matchedDefault = defaultCampaigns.find((def) => def.id === item.id);
+            return matchedDefault ? { ...item, image: matchedDefault.image } : item;
+          });
+          setCampaigns(syncedCampaigns);
+          localStorage.setItem("suara_campaigns", JSON.stringify(syncedCampaigns));
+        }
         const savedDonations = localStorage.getItem("suara_donations");
         if (savedDonations) setDonations(JSON.parse(savedDonations));
       } catch {}

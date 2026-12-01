@@ -3,34 +3,71 @@ import Link from "next/link";
 import Image from "next/image";
 
 /**
- * Footer resmi SUARA pada Landing Page dengan logo versi putih,
- * tagline resmi, dan catatan data ilustrasi.
+ * Footer resmi SUARA persis mengikuti mo1-landing-page.html.
  */
 export default function LandingFooter() {
   return (
-    <footer className="bg-[#0A1730] py-10 text-[#EAF2FF]">
-      <div className="mx-auto max-w-6xl px-4 md:px-10">
-        <Link
-          href="/"
-          className="inline-flex items-center transition-opacity hover:opacity-90"
-          aria-label="SUARA - Beranda"
-        >
-          <Image
-            src="/images/LOGO.png"
-            alt="Logo SUARA"
-            width={130}
-            height={42}
-            className="h-8 w-auto object-contain brightness-0 invert"
-          />
-        </Link>
+    <footer id="faq" className="lp-footer">
+      <div className="lp-container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Link href="/" className="brand-logo" aria-label="SUARA - Beranda">
+              <Image
+                src="/images/logo.png"
+                alt="Logo SUARA"
+                width={120}
+                height={42}
+                className="h-10 w-auto object-contain brightness-0 invert"
+              />
+            </Link>
+            <p>Bantu usaha bangkit, lanjutkan kebaikan.</p>
+            <p className="footer-disclaimer">
+              Nama, foto, dan angka campaign adalah data ilustrasi.
+            </p>
+          </div>
 
-        <p className="mt-4 text-sm font-medium text-white md:text-base">
-          Bantu usaha bangkit, lanjutkan kebaikan.
-        </p>
+          <div className="footer-col">
+            <h4>Jelajahi</h4>
+            <ul>
+              <li>
+                <a href="#tentang">Tentang SUARA</a>
+              </li>
+              <li>
+                <Link href="/campaign">Campaign</Link>
+              </li>
+              <li>
+                <Link href="/impact-tracker">Impact Tracker</Link>
+              </li>
+            </ul>
+          </div>
 
-        <p className="mt-2 text-xs text-[#EAF2FF]/75 md:text-sm">
-          Nama, foto, dan angka campaign adalah data ilustrasi.
-        </p>
+          <div className="footer-col">
+            <h4>Transparansi</h4>
+            <ul>
+              <li>
+                <a href="#transparansi">Laporan dana</a>
+              </li>
+              <li>
+                <a href="#transparansi">Verifikasi</a>
+              </li>
+              <li>
+                <a href="#transparansi">Izin PUB</a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Akun</h4>
+            <ul>
+              <li>
+                <Link href="/login">Masuk</Link>
+              </li>
+              <li>
+                <Link href="/register">Daftar gratis</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </footer>
   );

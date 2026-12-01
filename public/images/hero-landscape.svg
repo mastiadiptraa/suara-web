@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1730" />
+      <stop offset="45%" stop-color="#1A3A7A" />
+      <stop offset="78%" stop-color="#4A72A8" />
+      <stop offset="100%" stop-color="#F6B86D" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="78%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="1" />
+      <stop offset="22%" stop-color="#FFD479" stop-opacity="0.88" />
+      <stop offset="55%" stop-color="#E58B4B" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#1E3F78" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mtFar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#122B5C" />
+      <stop offset="65%" stop-color="#284F8E" />
+      <stop offset="100%" stop-color="#5C759E" />
+    </linearGradient>
+    <linearGradient id="mtMid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D2047" />
+      <stop offset="60%" stop-color="#1D3E72" />
+      <stop offset="100%" stop-color="#3E566E" />
+    </linearGradient>
+    <linearGradient id="mtNear" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09152E" />
+      <stop offset="65%" stop-color="#16293F" />
+      <stop offset="100%" stop-color="#2A3B34" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky & Golden Sunrise -->
+  <rect width="1440" height="800" fill="url(#sky)" />
+  <rect width="1440" height="800" fill="url(#sunGlow)" />
+
+  <!-- Soft Clouds -->
+  <ellipse cx="950" cy="180" rx="260" ry="42" fill="#FFE8B8" opacity="0.18" />
+  <ellipse cx="1180" cy="240" rx="220" ry="30" fill="#FFF2D6" opacity="0.22" />
+  <ellipse cx="760" cy="140" rx="180" ry="26" fill="#BBD6FF" opacity="0.12" />
+
+  <!-- Far Mountain Range -->
+  <path d="M0,520 Q220,390 460,450 T920,370 T1240,410 L1440,360 L1440,800 L0,800 Z" fill="url(#mtFar)" opacity="0.88" />
+
+  <!-- Misty Valley Layer -->
+  <path d="M0,560 Q320,460 640,510 T1180,450 L1440,485 L1440,800 L0,800 Z" fill="#8FB5E8" opacity="0.18" />
+
+  <!-- Mid Hills -->
+  <path d="M0,580 Q280,500 560,540 T1060,490 T1440,530 L1440,800 L0,800 Z" fill="url(#mtMid)" />
+
+  <!-- Near Green-Dusk Hills -->
+  <path d="M0,630 Q340,570 680,610 T1220,560 L1440,590 L1440,800 L0,800 Z" fill="url(#mtNear)" />
+
+  <!-- Village Silhouettes & Warm Windows on Right -->
+  <g transform="translate(860, 565)">
+    <!-- Trees -->
+    <circle cx="40" cy="70" r="32" fill="#182C25" />
+    <circle cx="85" cy="58" r="38" fill="#1D352B" />
+    <circle cx="290" cy="64" r="36" fill="#1A3027" />
+    <circle cx="440" cy="50" r="42" fill="#182C25" />
+
+    <!-- House 1 -->
+    <polygon points="110,70 155,40 200,70" fill="#6E3B2E" />
+    <rect x="118" y="70" width="74" height="40" fill="#2A3342" />
+    <rect x="135" y="80" width="14" height="14" fill="#FEC028" opacity="0.9" />
+    <rect x="162" y="80" width="14" height="14" fill="#FEC028" opacity="0.75" />
+
+    <!-- House 2 -->
+    <polygon points="210,78 250,52 290,78" fill="#7D4433" />
+    <rect x="218" y="78" width="64" height="35" fill="#232B38" />
+    <rect x="234" y="86" width="12" height="12" fill="#FEC028" opacity="0.85" />
+
+    <!-- House 3 -->
+    <polygon points="325,68 375,36 425,68" fill="#6A382B" />
+    <rect x="334" y="68" width="82" height="44" fill="#273140" />
+    <rect x="352" y="79" width="15" height="15" fill="#FEC028" opacity="0.9" />
+    <rect x="384" y="79" width="15" height="15" fill="#FEC028" opacity="0.8" />
+  </g>
+
+  <!-- Foreground Dark Gradient Base -->
+  <rect y="690" width="1440" height="110" fill="#09142B" opacity="0.75" />
+</svg>

@@ -29,7 +29,7 @@ export const ABOUT_STEPS: readonly StepItem[] = [
 export const PLATFORM_STATS: readonly StatItem[] = [
   {
     id: "active-campaigns",
-    value: "4",
+    value: "3",
     label: "campaign aktif",
   },
   {

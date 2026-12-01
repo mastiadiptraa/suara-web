@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUARA — Bantu Usaha Bangkit, Lanjutkan Kebaikan</title>
+  <!-- Google Fonts: Plus Jakarta Sans untuk kemiripan tipografi modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* =========================================
+       VARIABLES & RESET
+    ========================================= */
+    :root {
+      --primary-blue: #0D3894;
+      --primary-blue-hover: #092970;
+      --dark-navy: #07215C;
+      --accent-yellow: #FBBF24;
+      --accent-yellow-hover: #F59E0B;
+      --accent-teal: #10B981;
+      --bg-light: #F6F8FC;
+      --bg-white: #FFFFFF;
+      --text-dark: #0F172A;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --card-shadow: 0 12px 32px -4px rgba(13, 56, 148, 0.08), 0 4px 12px -2px rgba(13, 56, 148, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-yellow {
+      background-color: var(--accent-yellow);
+      color: var(--dark-navy);
+      padding: 12px 24px;
+    }
+
+    .btn-yellow:hover {
+      background-color: var(--accent-yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-white {
+      background-color: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      padding: 12px 24px;
+    }
+
+    .btn-outline-white:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
+    }
+
+    .btn-outline-dark {
+      background-color: #FFFFFF;
+      border-color: #CBD5E1;
+      color: var(--text-dark);
+      padding: 10px 22px;
+      font-size: 13px;
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+
+    .btn-blue-full {
+      width: 100%;
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-blue-full:hover {
+      background-color: var(--primary-blue-hover);
+    }
+
+    /* =========================================
+       1. HEADER & HERO SECTION
+    ========================================= */
+    .hero-wrapper {
+      position: relative;
+      background: 
+        linear-gradient(95deg, rgba(6, 26, 74, 0.96) 0%, rgba(11, 46, 122, 0.86) 48%, rgba(13, 56, 148, 0.35) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      color: #FFFFFF;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 44px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      padding-bottom: 20px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-actions .btn-outline-white {
+      padding: 9px 22px;
+      font-size: 13px;
+    }
+
+    .nav-actions .btn-yellow {
+      padding: 9px 20px;
+      font-size: 13px;
+    }
+
+    /* Hero Content */
+    .hero-content {
+      max-width: 620px;
+      margin-top: 64px;
+      margin-bottom: 72px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background-color: var(--accent-yellow);
+    }
+
+    .hero-title {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-highlight {
+      display: inline-block;
+      background-color: var(--accent-yellow);
+      color: var(--dark-navy);
+      padding: 2px 18px 6px;
+      border-radius: 16px;
+      margin-top: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 490px;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Bottom Trust Bar */
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(11, 37, 94, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 18px 0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+    }
+
+    .trust-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: rgba(255, 255, 255, 0.85);
+    }
+
+    /* =========================================
+       2. TENTANG SUARA SECTION
+    ========================================= */
+    .section-tentang {
+      padding: 96px 0;
+      background-color: var(--bg-light);
+    }
+
+    .tentang-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 52px;
+    }
+
+    .section-title-blue {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .tentang-desc {
+      max-width: 460px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      padding-top: 6px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      position: relative;
+    }
+
+    /* Dashed connector between step cards */
+    .step-card:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -28px;
+      width: 28px;
+      border-top: 2px dashed #CBD5E1;
+      z-index: 1;
+    }
+
+    .step-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .icon-circle-blue {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .step-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       3. ANGKA & TRANSPARANSI SECTION
+    ========================================= */
+    .section-transparansi {
+      background-color: var(--bg-light);
+      padding-bottom: 96px;
+    }
+
+    .stats-banner {
+      background: radial-gradient(circle at 88% 85%, #1545AD 0%, #0D3894 55%, #0A2E7A 100%);
+      padding: 64px 0;
+      margin-bottom: 72px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 32px 28px;
+    }
+
+    .stat-number {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--accent-yellow);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .trust-cards-header {
+      margin-bottom: 36px;
+    }
+
+    .trust-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .trust-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative subtle corner shape */
+    .trust-card::after {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 110px;
+      height: 110px;
+      background-color: #F1F5F9;
+      border-radius: 28px;
+      z-index: 0;
+    }
+
+    .trust-card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon-square-teal {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: #0D9488;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .trust-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .trust-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 240px;
+    }
+
+    /* =========================================
+       4. CAMPAIGN TERKINI SECTION
+    ========================================= */
+    .section-campaign {
+      padding: 84px 0 96px;
+      background-color: #F1F5FB;
+    }
+
+    .campaign-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .campaign-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 24px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .campaign-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .campaign-body {
+      padding: 0 8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .campaign-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0D9488;
+      margin-bottom: 6px;
+    }
+
+    .campaign-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .campaign-location {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .campaign-funding {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .campaign-funding strong {
+      color: var(--primary-blue);
+      font-weight: 800;
+    }
+
+    .campaign-funding span {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background-color: #E2E8F0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary-blue);
+      border-radius: var(--radius-pill);
+    }
+
+    .campaign-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .campaign-card .btn-blue-full {
+      margin-top: auto;
+    }
+
+    /* =========================================
+       5. FITUR UTAMA SECTION
+    ========================================= */
+    .section-fitur {
+      padding: 96px 0;
+      background-color: var(--bg-light);
+    }
+
+    .fitur-header {
+      margin-bottom: 44px;
+    }
+
+    .fitur-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .fitur-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fitur-card::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 140px;
+      height: 140px;
+      background-color: #F8FAFC;
+      border-radius: 32px;
+      z-index: 0;
+    }
+
+    .fitur-top {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 36px;
+    }
+
+    .icon-square-blue {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .fitur-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .fitur-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Mini UI Mockup Widgets inside Fitur Cards */
+    .fitur-widget {
+      position: relative;
+      z-index: 1;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chip-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: #EFF6FF;
+      color: var(--primary-blue);
+    }
+
+    .chip-active {
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+    }
+
+    .qris-btn-mini {
+      width: 100%;
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: var(--radius-pill);
+      margin-top: 10px;
+    }
+
+    .tracker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tracker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+
+    .tracker-item.pending {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .dot-done {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--primary-blue);
+      flex-shrink: 0;
+    }
+
+    .dot-pending {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #CBD5E1;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       6. AJAKAN PENUTUP & FOOTER SECTION
+    ========================================= */
+    .cta-section-wrapper {
+      background-color: var(--bg-light);
+      padding-top: 20px;
+      padding-bottom: 80px;
+    }
+
+    .cta-banner {
+      background: radial-gradient(circle at 82% 85%, #1649B8 0%, #0D3894 55%, #092B75 100%);
+      border-radius: 24px;
+      padding: 64px 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      color: #FFFFFF;
+    }
+
+    .cta-banner-text h2 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner-text p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .cta-banner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 240px;
+    }
+
+    .cta-banner-actions .btn {
+      width: 100%;
+      padding: 13px 28px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--dark-navy);
+      color: #FFFFFF;
+      padding: 64px 0 72px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 16px;
+      max-width: 260px;
+      line-height: 1.6;
+    }
+
+    .footer-disclaimer {
+      font-size: 12px !important;
+      color: rgba(255, 255, 255, 0.5) !important;
+      margin-top: 20px !important;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.75);
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent-yellow);
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN (MOBILE & TABLET)
+    ========================================= */
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 40px;
+      }
+      .tentang-header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .steps-grid,
+      .trust-cards-grid,
+      .campaign-grid,
+      .fitur-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-card:not(:last-child)::after {
+        display: none;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 32px;
+      }
+      .cta-banner-actions {
+        width: 100%;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .trust-bar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+      }
+      .trust-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        padding-bottom: 10px;
+        justify-content: flex-start;
+      }
+      .trust-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .stats-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. HEADER & HERO SECTION
+  ========================================================= -->
+  <header class="hero-wrapper">
+    <div class="container">
+      <!-- Navigation Bar -->
+      <nav class="navbar">
+        <div class="nav-left">
+          <a href="#" class="brand-logo">
+            <!-- Custom SUARA Logo Icon -->
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 13C6 18.5228 10.4772 23 16 23C21.5228 23 26 18.5228 26 13H6Z" fill="#60A5FA"/>
+              <path d="M16 5L18.2 10.5H13.8L16 5Z" fill="#FBBF24"/>
+              <path d="M10.5 7.5L13 10.5H9.5L10.5 7.5Z" fill="#FBBF24"/>
+              <path d="M21.5 7.5L22.5 10.5H19L21.5 7.5Z" fill="#FBBF24"/>
+            </svg>
+            <span>SUARA</span>
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#transparansi">Transparansi</a></li>
+            <li><a href="#campaign">Campaign</a></li>
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#masuk" class="btn btn-outline-white">Masuk</a>
+          <a href="#daftar" class="btn btn-yellow">Buat akun &rarr;</a>
+        </div>
+      </nav>
+
+      <!-- Hero Main Copy -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">Crowdfunding pemulihan usaha korban bencana</div>
+        <h1 class="hero-title">
+          Bantu usaha bangkit,<br />
+          <span class="hero-highlight">lanjutkan kebaikan</span>
+        </h1>
+        <p class="hero-subtitle">
+          Donasi Anda membantu para pelaku usaha yang terdampak bencana untuk memulai kembali usahanya dan membangun masa depan yang lebih baik.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#campaign" class="btn btn-yellow">Donasi sekarang &rarr;</a>
+          <a href="#tentang" class="btn btn-outline-white">Pelajari lebih lanjut &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Trust Strip -->
+    <div class="container">
+      <div class="trust-bar">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Aman &amp; terpercaya</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Bersama untuk bangkit</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Berdampak nyata</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. TENTANG SUARA SECTION
+  ========================================================= -->
+  <section id="tentang" class="section-tentang">
+    <div class="container">
+      <div class="tentang-header">
+        <h2 class="section-title-blue">Bukan hanya rumah<br />yang hilang</h2>
+        <p class="tentang-desc">
+          Bagi pelaku usaha kecil, bencana juga berarti hilangnya sumber penghasilan. SUARA hadir supaya mereka mendapat kembali modal dan sarana untuk memulai usahanya.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-card-top">
+            <div class="icon-circle-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <span class="step-label">Langkah 1</span>
+          </div>
+          <h3>Donate</h3>
+          <p>Pilih usaha yang ingin kamu dukung, lalu berdonasi.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-card-top">
+            <div class="icon-circle-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <span class="step-label">Langkah 2</span>
+          </div>
+          <h3>Recover</h3>
+          <p>Dana dipakai untuk modal dan kebutuhan pemulihan.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-card-top">
+            <div class="icon-circle-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <span class="step-label">Langkah 3</span>
+          </div>
+          <h3>Continue</h3>
+          <p>Usaha berjalan lagi dan kebaikan terus berlanjut.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ANGKA & TRANSPARANSI SECTION
+  ========================================================= -->
+  <section id="transparansi" class="section-transparansi">
+    <!-- Blue Stats Banner -->
+    <div class="stats-banner">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-number">3</div>
+            <div class="stat-label">campaign aktif</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">4</div>
+            <div class="stat-label">lapis verifikasi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">6</div>
+            <div class="stat-label">tahap berbukti</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">dana untuk penerima</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Pillars -->
+    <div class="container">
+      <div class="trust-cards-header">
+        <h2 class="section-title-blue">Kenapa kamu bisa percaya</h2>
+      </div>
+
+      <div class="trust-cards-grid">
+        <!-- Pillar 1 -->
+        <div class="trust-card">
+          <div class="trust-card-content">
+            <div class="icon-square-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3>Dana terbuka</h3>
+            <p>5% operasional, 95% untuk penerima.</p>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="trust-card">
+          <div class="trust-card-content">
+            <div class="icon-square-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3>Bukti tiap tahap</h3>
+            <p>Foto, nota, dan laporan di setiap perubahan status.</p>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="trust-card">
+          <div class="trust-card-content">
+            <div class="icon-square-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Izin PUB aktif</h3>
+            <p>Tayang setelah 4 lapis verifikasi lulus.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CAMPAIGN TERKINI SECTION
+  ========================================================= -->
+  <section id="campaign" class="section-campaign">
+    <div class="container">
+      <div class="campaign-header">
+        <h2 class="section-title-blue">Menunggu uluran tangan</h2>
+        <a href="#" class="btn btn-outline-dark">Lihat semua</a>
+      </div>
+
+      <div class="campaign-grid">
+        <!-- Campaign 1: Bu Siti -->
+        <article class="campaign-card">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+            alt="Warung Sembako Bu Siti"
+            class="campaign-img"
+          />
+          <div class="campaign-body">
+            <div class="campaign-tag">Warung &middot; Banjir</div>
+            <h3 class="campaign-title">Warung Sembako Bu Siti</h3>
+            <div class="campaign-location">Aceh Tamiang, Aceh</div>
+
+            <div class="campaign-funding">
+              <strong>Rp13.450.000</strong> <span>dari Rp21.100.000</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 63%;"></div>
+            </div>
+            <div class="campaign-meta">
+              <span>63% terkumpul</span>
+              <span>18 hari lagi</span>
+            </div>
+
+            <a href="#" class="btn btn-blue-full">Bantu Bu Siti</a>
+          </div>
+        </article>
+
+        <!-- Campaign 2: Pak Darma -->
+        <article class="campaign-card">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+            alt="Perahu Pak Darma"
+            class="campaign-img"
+          />
+          <div class="campaign-body">
+            <div class="campaign-tag">Perikanan &middot; Cuaca ekstrem</div>
+            <h3 class="campaign-title">Perahu Pak Darma</h3>
+            <div class="campaign-location">Cilacap, Jawa Tengah</div>
+
+            <div class="campaign-funding">
+              <strong>Rp9.600.000</strong> <span>dari Rp16.000.000</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <div class="campaign-meta">
+              <span>60% terkumpul</span>
+              <span>12 hari lagi</span>
+            </div>
+
+            <a href="#" class="btn btn-blue-full">Bantu Pak Darma</a>
+          </div>
+        </article>
+
+        <!-- Campaign 3: Pak Karto -->
+        <article class="campaign-card">
+          <img
+            src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=800&q=80"
+            alt="Sawah Pak Karto"
+            class="campaign-img"
+          />
+          <div class="campaign-body">
+            <div class="campaign-tag">Pertanian &middot; Lahar dingin</div>
+            <h3 class="campaign-title">Sawah Pak Karto</h3>
+            <div class="campaign-location">Agam, Sumatera Barat</div>
+
+            <div class="campaign-funding">
+              <strong>Rp4.900.000</strong> <span>dari Rp15.000.000</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 33%;"></div>
+            </div>
+            <div class="campaign-meta">
+              <span>33% terkumpul</span>
+              <span>25 hari lagi</span>
+            </div>
+
+            <a href="#" class="btn btn-blue-full">Bantu Pak Karto</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. FITUR UTAMA SECTION
+  ========================================================= -->
+  <section id="fitur" class="section-fitur">
+    <div class="container">
+      <div class="fitur-header">
+        <h2 class="section-title-blue">Semua yang kamu perlukan<br />untuk berbagi</h2>
+      </div>
+
+      <div class="fitur-grid">
+        <!-- Fitur 1 -->
+        <div class="fitur-card">
+          <div class="fitur-top">
+            <div class="icon-square-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3>Jelajahi Campaign</h3>
+            <p>Cari usaha berdasarkan jenis dan wilayah.</p>
+          </div>
+
+          <div class="fitur-widget">
+            <div class="chip-row">
+              <span class="chip chip-active">Warung</span>
+              <span class="chip">Perikanan</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Aceh</span>
+              <span class="chip">Jawa Tengah</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fitur 2 -->
+        <div class="fitur-card">
+          <div class="fitur-top">
+            <div class="icon-square-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <h3>Donasi</h3>
+            <p>Pilih nominal, setujui, bayar dengan QRIS atau e-wallet.</p>
+          </div>
+
+          <div class="fitur-widget">
+            <div class="chip-row">
+              <span class="chip">Rp25.000</span>
+              <span class="chip chip-active">Rp50.000</span>
+            </div>
+            <div class="qris-btn-mini">Bayar dengan QRIS</div>
+          </div>
+        </div>
+
+        <!-- Fitur 3 -->
+        <div class="fitur-card">
+          <div class="fitur-top">
+            <div class="icon-square-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3>Impact Tracker</h3>
+            <p>Pantau enam tahap pemulihan, lengkap dengan bukti.</p>
+          </div>
+
+          <div class="fitur-widget">
+            <div class="tracker-list">
+              <div class="tracker-item">
+                <span class="dot-done"></span>
+                <span>Dana tersalur</span>
+              </div>
+              <div class="tracker-item">
+                <span class="dot-done"></span>
+                <span>Modal dibeli</span>
+              </div>
+              <div class="tracker-item pending">
+                <span class="dot-pending"></span>
+                <span>Usaha dibuka kembali</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. AJAKAN PENUTUP & FOOTER SECTION
+  ========================================================= -->
+  <div class="cta-section-wrapper">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-text">
+          <h2>Siap bantu usaha<br />bangkit?</h2>
+          <p>Daftar gratis atau masuk untuk mulai berdonasi.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="#daftar" class="btn btn-yellow">Daftar gratis</a>
+          <a href="#masuk" class="btn btn-outline-white">Masuk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="faq" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 13C6 18.5228 10.4772 23 16 23C21.5228 23 26 18.5228 26 13H6Z" fill="#60A5FA"/>
+              <path d="M16 5L18.2 10.5H13.8L16 5Z" fill="#FBBF24"/>
+              <path d="M10.5 7.5L13 10.5H9.5L10.5 7.5Z" fill="#FBBF24"/>
+              <path d="M21.5 7.5L22.5 10.5H19L21.5 7.5Z" fill="#FBBF24"/>
+            </svg>
+            <span>SUARA</span>
+          </a>
+          <p>Bantu usaha bangkit, lanjutkan kebaikan.</p>
+          <p class="footer-disclaimer">Nama, foto, dan angka campaign adalah data ilustrasi.</p>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="#tentang">Tentang SUARA</a></li>
+            <li><a href="#campaign">Campaign</a></li>
+            <li><a href="#fitur">Impact Tracker</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+          <h4>Transparansi</h4>
+          <ul>
+            <li><a href="#transparansi">Laporan dana</a></li>
+            <li><a href="#transparansi">Verifikasi</a></li>
+            <li><a href="#transparansi">Izin PUB</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+          <h4>Akun</h4>
+          <ul>
+            <li><a href="#masuk">Masuk</a></li>
+            <li><a href="#daftar">Daftar gratis</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

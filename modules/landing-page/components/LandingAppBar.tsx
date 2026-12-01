@@ -8,66 +8,68 @@ interface LandingAppBarProps {
 }
 
 /**
- * Bilah navigasi atas untuk Landing Page.
- * Menampilkan tautan Masuk & Daftar khusus untuk tamu,
- * atau akses langsung ke Jelajahi & Profil bagi pengguna yang sudah masuk.
+ * Navigation Bar persis mengikuti mo1-landing-page.html
+ * dengan logo SVG SUARA, 5 tautan menu (Tentang, Transparansi, Campaign, Fitur, FAQ),
+ * dan tombol aksi Masuk + Buat akun.
  */
 export default function LandingAppBar({
   isGuest,
   userName,
 }: LandingAppBarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#D5E3F5] bg-[#F7FAFE]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 transition-opacity hover:opacity-90"
-          aria-label="SUARA - Beranda"
-        >
+    <nav className="lp-navbar" aria-label="Navigasi utama">
+      <div className="nav-left">
+        <Link href="/" className="brand-logo" aria-label="SUARA - Beranda">
           <Image
-            src="/images/LOGO.png"
+            src="/images/logo.png"
             alt="Logo SUARA"
-            width={130}
+            width={120}
             height={42}
-            className="h-8 w-auto object-contain md:h-9"
+            className="h-9 w-auto object-contain brightness-0 invert"
             priority
           />
         </Link>
 
-        <nav className="flex items-center gap-3 md:gap-5" aria-label="Navigasi utama">
-          {isGuest ? (
-            <>
-              <Link
-                href="/login"
-                className="px-3 py-2 text-sm font-semibold text-[#12233F] transition-colors hover:text-[#013394]"
-              >
-                Masuk
-              </Link>
-              <Link
-                href="/register"
-                className="rounded-full border border-[#013394] bg-white px-5 py-2 text-sm font-semibold text-[#013394] transition-colors hover:bg-[#EAF3FC]"
-              >
-                Daftar
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/campaign"
-                className="px-3 py-2 text-sm font-semibold text-[#12233F] transition-colors hover:text-[#013394]"
-              >
-                Jelajahi
-              </Link>
-              <Link
-                href="/profil"
-                className="rounded-full bg-[#013394] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#01256E]"
-              >
-                {userName || "Profil"}
-              </Link>
-            </>
-          )}
-        </nav>
+        <ul className="nav-links">
+          <li>
+            <a href="#tentang">Tentang</a>
+          </li>
+          <li>
+            <a href="#transparansi">Transparansi</a>
+          </li>
+          <li>
+            <a href="#campaign">Campaign</a>
+          </li>
+          <li>
+            <a href="#fitur">Fitur</a>
+          </li>
+          <li>
+            <a href="#faq">FAQ</a>
+          </li>
+        </ul>
       </div>
-    </header>
+
+      <div className="nav-actions">
+        {isGuest ? (
+          <>
+            <Link href="/login" className="lp-btn lp-btn-outline-white">
+              Masuk
+            </Link>
+            <Link href="/register" className="lp-btn lp-btn-yellow">
+              Buat akun &rarr;
+            </Link>
+          </>
+        ) : (
+          <>
+            <Link href="/campaign" className="lp-btn lp-btn-outline-white">
+              Jelajahi
+            </Link>
+            <Link href="/profil" className="lp-btn lp-btn-yellow">
+              {userName || "Profil"}
+            </Link>
+          </>
+        )}
+      </div>
+    </nav>
   );
 }

@@ -12,7 +12,8 @@ function FeatureIcon({ icon }: { icon: FeatureItem["icon"] }) {
   if (icon === "search") {
     return (
       <svg
-        className="h-5 w-5 text-[#013394]"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -22,7 +23,7 @@ function FeatureIcon({ icon }: { icon: FeatureItem["icon"] }) {
         aria-hidden="true"
       >
         <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.3-4.3" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
     );
   }
@@ -30,7 +31,8 @@ function FeatureIcon({ icon }: { icon: FeatureItem["icon"] }) {
   if (icon === "wallet") {
     return (
       <svg
-        className="h-5 w-5 text-[#013394]"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -39,15 +41,16 @@ function FeatureIcon({ icon }: { icon: FeatureItem["icon"] }) {
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
-        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <line x1="2" y1="10" x2="22" y2="10" />
       </svg>
     );
   }
 
   return (
     <svg
-      className="h-5 w-5 text-[#013394]"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -56,50 +59,95 @@ function FeatureIcon({ icon }: { icon: FeatureItem["icon"] }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M3 3v18h18" />
-      <path d="M18 17V9" />
-      <path d="M13 17V5" />
-      <path d="M8 17v-3" />
+      <line x1="18" y1="20" x2="18" y2="10" />
+      <line x1="12" y1="20" x2="12" y2="4" />
+      <line x1="6" y1="20" x2="6" y2="14" />
     </svg>
   );
 }
 
+function FeatureWidget({ id }: { id: FeatureItem["id"] }) {
+  if (id === "jelajahi") {
+    return (
+      <div className="fitur-widget">
+        <div className="chip-row">
+          <span className="chip chip-active">Warung</span>
+          <span className="chip">Perikanan</span>
+        </div>
+        <div className="chip-row">
+          <span className="chip">Aceh</span>
+          <span className="chip">Jawa Tengah</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "donasi") {
+    return (
+      <div className="fitur-widget">
+        <div className="chip-row">
+          <span className="chip">Rp25.000</span>
+          <span className="chip chip-active">Rp50.000</span>
+        </div>
+        <div className="qris-btn-mini">Bayar dengan QRIS</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fitur-widget">
+      <div className="tracker-list">
+        <div className="tracker-item">
+          <span className="dot-done" />
+          <span>Dana tersalur</span>
+        </div>
+        <div className="tracker-item">
+          <span className="dot-done" />
+          <span>Modal dibeli</span>
+        </div>
+        <div className="tracker-item pending">
+          <span className="dot-pending" />
+          <span>Usaha dibuka kembali</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
- * Menampilkan tiga fitur utama platform SUARA:
- * Jelajahi Campaign, Donasi, dan Impact Tracker.
+ * Section Fitur Utama persis mengikuti mo1-landing-page.html.
  */
 export default function FeatureListSection({
   onFeatureClick,
 }: FeatureListSectionProps) {
   return (
-    <section className="bg-[#F7FAFE] py-12 md:py-16">
-      <div className="mx-auto max-w-6xl px-4 md:px-10">
-        <p className="text-xs font-bold tracking-wider text-[#3DABFA] uppercase md:text-sm">
-          FITUR UTAMA
-        </p>
-        <h2 className="mt-2 text-[26px] leading-[1.2] font-bold text-[#013394] md:text-[36px]">
-          Semua yang kamu perlukan untuk berbagi
-        </h2>
+    <section id="fitur" className="section-fitur">
+      <div className="lp-container">
+        <div className="fitur-header">
+          <h2 className="section-title-blue">
+            Semua yang kamu perlukan
+            <br />
+            untuk berbagi
+          </h2>
+        </div>
 
-        <div className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
+        <div className="fitur-grid">
           {MAIN_FEATURES.map((feature) => (
             <button
               key={feature.id}
               type="button"
               onClick={() => onFeatureClick(feature)}
-              className="flex items-start gap-4 rounded-[18px] border border-[#D5E3F5] bg-white p-5 text-left shadow-suara-card transition-all hover:border-[#3DABFA] hover:shadow-suara-sm"
+              className="fitur-card"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3FC]">
-                <FeatureIcon icon={feature.icon} />
+              <div className="fitur-top">
+                <div className="icon-square-blue">
+                  <FeatureIcon icon={feature.icon} />
+                </div>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
               </div>
-              <div>
-                <h3 className="text-[18px] font-bold text-[#12233F]">
-                  {feature.title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#3A4B66]">
-                  {feature.description}
-                </p>
-              </div>
+
+              <FeatureWidget id={feature.id} />
             </button>
           ))}
         </div>
