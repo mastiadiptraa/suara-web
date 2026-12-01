@@ -14,7 +14,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="h-full antialiased scroll-smooth">
+    <html
+      lang="id"
+      data-scroll-behavior="smooth"
+      className="h-full antialiased scroll-smooth"
+    >
       <body className="min-h-full flex flex-col bg-[#F7FAFE] text-[#12233F]">
         <AppProvider>{children}</AppProvider>
       </body>

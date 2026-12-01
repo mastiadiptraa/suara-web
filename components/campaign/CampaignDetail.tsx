@@ -47,8 +47,9 @@ export default function CampaignDetail({ id }: { id: string }) {
             src={campaign.image}
             alt={campaign.title}
             fill
+            sizes="(max-width: 768px) 100vw, 448px"
             className="object-cover"
-            priority
+            loading="eager"
           />
         </div>
 
@@ -99,9 +100,8 @@ export default function CampaignDetail({ id }: { id: string }) {
             {/* Progress bar */}
             <div className="w-full bg-[#EAF3FC] h-2.5 rounded-full overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-500 ${
-                  isTargetReached ? "bg-emerald-600" : "bg-[#013394]"
-                }`}
+                className={`h-full rounded-full transition-all duration-500 ${isTargetReached ? "bg-emerald-600" : "bg-[#013394]"
+                  }`}
                 style={{ width: `${progress}%` }}
               />
             </div>

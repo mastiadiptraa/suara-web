@@ -112,15 +112,15 @@ export default function CampaignCarousel({
               onScroll={onCarouselScroll}
               className="no-scrollbar mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0"
             >
-              {campaigns.map((campaign) => {
+              {campaigns.map((campaign, index) => {
                 const progress =
                   campaign.targetAmount > 0
                     ? Math.min(
-                        100,
-                        Math.round(
-                          (campaign.collectedAmount / campaign.targetAmount) * 100
-                        )
+                      100,
+                      Math.round(
+                        (campaign.collectedAmount / campaign.targetAmount) * 100
                       )
+                    )
                     : 0;
 
                 return (
@@ -140,6 +140,7 @@ export default function CampaignCarousel({
                             fill
                             sizes="(max-width: 768px) 84vw, 33vw"
                             className="object-cover"
+                            loading={index === 0 ? "eager" : "lazy"}
                           />
                         </div>
                       </Link>
@@ -210,11 +211,10 @@ export default function CampaignCarousel({
                       onClick={() => onSelectSlide(index)}
                       aria-label={`Tampilkan campaign ${index + 1}`}
                       aria-current={isActive ? "true" : "false"}
-                      className={`h-2 rounded-full transition-all ${
-                        isActive
+                      className={`h-2 rounded-full transition-all ${isActive
                           ? "w-6 bg-[#013394]"
                           : "w-2 bg-[#D5E3F5] hover:bg-[#3DABFA]"
-                      }`}
+                        }`}
                     />
                   );
                 })}
