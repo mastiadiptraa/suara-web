@@ -10,7 +10,7 @@ type LoginStep = "form" | "otp" | "rate_limited" | "not_registered" | "success";
 
 export default function LoginDonatur() {
   const router = useRouter();
-  const { loginDonatur } = useApp();
+  const { loginDonatur, refreshBootstrap } = useApp();
   const searchParams = useSearchParams();
   const fromDonasi = searchParams.get("from") === "donasi";
   const initialIdent = searchParams.get("ident") || "";
@@ -55,7 +55,7 @@ export default function LoginDonatur() {
     return `0${m}:${s < 10 ? `0${s}` : s}`;
   };
 
-  const handleSendOtp = (e: React.FormEvent) => {
+  const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = identifier.trim();
     if (!trimmed) {
@@ -73,29 +73,62 @@ export default function LoginDonatur() {
     setError(null);
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      // Demo: trigger 'not_registered' if identifier contains 'baru' or 'belum'
-      if (trimmed.toLowerCase().includes("baru") || trimmed.toLowerCase().includes("belum")) {
+    try {
+      const res = await fetch("/api/auth/request-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: trimmed, purpose: "login" }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        code?: string;
+        error?: string;
+      };
+
+      if (res.status === 404 || data.code === "NOT_REGISTERED") {
         setStep("not_registered");
+      } else if (!res.ok) {
+        setError(data.error || "Gagal mengirim kode OTP.");
       } else {
         setStep("otp");
         setTimer(45);
         setOtp(["", "", "", "", "", ""]);
         setOtpError(null);
       }
-    }, 400);
+    } catch {
+      setError("Koneksi bermasalah. Coba lagi.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleVerifyOtp = () => {
+  const handleVerifyOtp = async () => {
     const fullOtp = otp.join("");
     if (fullOtp.length < 6) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      // Demo: 482917 or 000000 triggers wrong OTP error
-      if (fullOtp === "482917" || fullOtp === "000000") {
+    try {
+      const res = await fetch("/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: identifier.trim(),
+          code: fullOtp,
+          purpose: "login",
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        user?: {
+          name: string;
+          email: string;
+          role: "donatur" | "penerima";
+          totalDonation: number;
+        };
+      };
+
+      if (!res.ok || !data.user) {
         const nextAttempts = failAttempts + 1;
         setFailAttempts(nextAttempts);
 
@@ -103,14 +136,27 @@ export default function LoginDonatur() {
           setStep("rate_limited");
           setLockoutTime(300);
         } else {
-          setOtpError("Kode OTP salah atau sudah kedaluwarsa.");
+          setOtpError(
+            data.error || "Kode OTP salah atau sudah kedaluwarsa."
+          );
         }
       } else {
         setOtpError(null);
-        loginDonatur({ email: identifier.trim() });
+        loginDonatur({
+          name: data.user.name,
+          email: data.user.email,
+          role: data.user.role,
+          totalDonation: data.user.totalDonation,
+          skipRemoteDemoLogin: true,
+        });
+        await refreshBootstrap();
         setStep("success");
       }
-    }, 400);
+    } catch {
+      setOtpError("Gagal memverifikasi OTP. Periksa koneksi Anda.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResendOtp = () => {
@@ -120,8 +166,8 @@ export default function LoginDonatur() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAFE] flex flex-col justify-between py-6 px-4 sm:px-6">
-      <div className="w-full max-w-md mx-auto bg-white border border-[#D5E3F5] rounded-[28px] shadow-suara-card p-6 sm:p-8 my-auto">
+    <div className="min-h-dvh bg-[#F7FAFE] flex flex-col justify-center py-4 sm:py-6 px-3 sm:px-6">
+      <div className="w-full max-w-md mx-auto bg-white border border-[#D5E3F5] rounded-[24px] sm:rounded-[28px] shadow-suara-card p-5 sm:p-8">
         {/* ================= SCREEN 1: FORM MASUK ================= */}
         {step === "form" && (
           <div>
@@ -164,7 +210,7 @@ export default function LoginDonatur() {
                     setIdentifier(e.target.value);
                     if (error) setError(null);
                   }}
-                  className={`w-full px-4 py-3 rounded-[16px] text-sm border-2 outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none transition-all ${
                     error
                       ? "border-[#C5221F] bg-red-50/30 focus:border-[#C5221F]"
                       : "border-[#D5E3F5] hover:border-[#3DABFA] focus:border-[#013394] focus:ring-2 focus:ring-[#013394]/15"
@@ -189,6 +235,27 @@ export default function LoginDonatur() {
               >
                 {isSubmitting ? "Memproses…" : "Kirim kode OTP"}
               </button>
+
+              <div className="p-3 rounded-[14px] bg-[#EAF3FC]/70 border border-[#D5E3F5] text-[11px] text-[#3A4B66] space-y-1.5">
+                <p>
+                  <span className="font-bold text-[#013394]">Akun demo:</span>{" "}
+                  Gunakan{" "}
+                  <span className="font-mono font-semibold text-[#12233F]">
+                    sari.wulandari@email.com
+                  </span>{" "}
+                  atau email / nomor HP (<span className="font-mono">08…</span>) valid mana saja.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIdentifier("sari.wulandari@email.com");
+                    if (error) setError(null);
+                  }}
+                  className="font-bold text-[#013394] hover:underline"
+                >
+                  Pakai email demo (sari.wulandari@email.com)
+                </button>
+              </div>
             </form>
 
             {/* Links */}
@@ -262,6 +329,12 @@ export default function LoginDonatur() {
                   {otpError}
                 </p>
               )}
+              <p className="text-[11px] text-[#3A4B66]/85 mt-2.5 text-center bg-[#F7FAFE] border border-[#D5E3F5] rounded-xl px-3 py-2">
+                Mode prototipe: ketik 6 angka bebas (contoh{" "}
+                <span className="font-mono font-bold text-[#013394]">123456</span>
+                ), selain <span className="font-mono">482917</span> /{" "}
+                <span className="font-mono">000000</span>.
+              </p>
             </div>
 
             {/* Timer / Resend */}

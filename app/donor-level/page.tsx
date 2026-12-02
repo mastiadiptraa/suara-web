@@ -1,4 +1,5 @@
 import React from "react";
+import AppShell from "@/components/layout/AppShell";
 import LevelDetail from "@/components/profile/LevelDetail";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function DonorLevelPage() {
-  return <LevelDetail />;
+  return (
+    <AppShell>
+      <LevelDetail />
+    </AppShell>
+  );
 }

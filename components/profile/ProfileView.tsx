@@ -8,7 +8,7 @@ import { useApp, DonationItem } from "@/context/AppContext";
 
 export default function ProfileView() {
   const router = useRouter();
-  const { user, donations, getLevelInfo, logoutDonatur, loginDonatur } = useApp();
+  const { user, donations, vouchers, getLevelInfo, logoutDonatur, loginDonatur } = useApp();
 
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
   const [logoutError] = useState(false);
@@ -19,6 +19,9 @@ export default function ProfileView() {
 
   const levelInfo = getLevelInfo(user.totalDonation);
   const isLegend = levelInfo.hasCrown;
+  const availableVouchersCount = vouchers.filter(
+    (v) => v.status === "Ditawarkan" || v.status === "Tersedia"
+  ).length;
 
   const handleConfirmLogout = () => {
     logoutDonatur();
@@ -29,8 +32,8 @@ export default function ProfileView() {
   // If user is not logged in: Access locked (Screen 4 in MO4)
   if (!user.isLoggedIn) {
     return (
-      <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
-        <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
+      <div className="w-full max-w-md md:max-w-4xl mx-auto min-h-dvh bg-[#F7FAFE] pb-28 text-[#12233F]">
+        <div className="sticky top-0 md:static z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
           <Link href="/" className="text-xs font-semibold text-[#013394]">
             ← Beranda
           </Link>
@@ -38,7 +41,7 @@ export default function ProfileView() {
           <div className="w-8" />
         </div>
 
-        <div className="p-6 py-20 flex flex-col items-center justify-center text-center space-y-4">
+        <div className="p-6 py-16 md:py-24 max-w-md mx-auto flex flex-col items-center justify-center text-center space-y-4">
           <div className="w-16 h-16 rounded-full bg-[#EAF3FC] text-[#013394] flex items-center justify-center shadow-sm">
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -73,9 +76,9 @@ export default function ProfileView() {
   }
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-28 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-4xl mx-auto min-h-dvh bg-[#F7FAFE] pb-28 text-[#12233F]">
       {/* App Bar */}
-      <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
+      <div className="sticky top-0 md:static z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
         <Link href="/" className="text-xs font-semibold text-[#013394]">
           ← Beranda
         </Link>
@@ -83,7 +86,8 @@ export default function ProfileView() {
         <div className="w-8" />
       </div>
 
-      <div className="p-4 space-y-4">
+      <div className="p-4 space-y-4 md:grid md:grid-cols-12 md:gap-5 md:space-y-0 items-start">
+        <div className="md:col-span-5 space-y-4">
         {/* User Card with Crown (US-15) */}
         <div className="bg-white p-4 rounded-2xl border border-[#D5E3F5] flex items-center gap-3.5 shadow-sm relative overflow-hidden">
           {/* Crown on top of avatar for SUARA Legend */}
@@ -207,20 +211,23 @@ export default function ProfileView() {
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="p-3 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5]">
+            <div className="p-2.5 sm:p-3 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5] flex flex-col justify-center">
               <div className="text-lg font-black text-[#013394]">3</div>
-              <div className="text-[10px] text-slate-500 font-medium">Usaha dibantu</div>
+              <div className="text-[10px] text-slate-500 font-medium leading-tight">Usaha dibantu</div>
             </div>
-            <div className="p-3 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5]">
+            <div className="p-2.5 sm:p-3 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5] flex flex-col justify-center">
               <div className="text-lg font-black text-emerald-600">1</div>
-              <div className="text-[10px] text-slate-500 font-medium">Usaha pulih</div>
+              <div className="text-[10px] text-slate-500 font-medium leading-tight">Usaha pulih</div>
             </div>
-            <div className="p-3 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5]">
+            <div className="p-2.5 sm:p-3 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5] flex flex-col justify-center">
               <div className="text-lg font-black text-[#12233F]">{donations.length}</div>
-              <div className="text-[10px] text-slate-500 font-medium">Donasi</div>
+              <div className="text-[10px] text-slate-500 font-medium leading-tight">Donasi</div>
             </div>
           </div>
         </div>
+        </div>
+
+        <div className="md:col-span-7 space-y-4">
 
         {/* Menu Navigation List */}
         <div className="bg-white rounded-2xl border border-[#D5E3F5] divide-y divide-slate-100 overflow-hidden shadow-sm text-xs font-semibold">
@@ -243,10 +250,12 @@ export default function ProfileView() {
               <span className="text-[#013394]">🎟️</span>
               Voucher mitra
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="text-[10px] bg-sky-100 text-[#013394] px-1.5 py-0.5 rounded-full font-bold">
-                Tersedia
-              </span>
+            <span className="flex items-center gap-1.5 shrink-0">
+              {availableVouchersCount > 0 && (
+                <span className="text-[10px] bg-sky-100 text-[#013394] px-2 py-0.5 rounded-full font-bold">
+                  {availableVouchersCount} tersedia
+                </span>
+              )}
               <span className="text-slate-400">›</span>
             </span>
           </Link>
@@ -261,6 +270,17 @@ export default function ProfileView() {
             </span>
             <span className="text-slate-400">›</span>
           </Link>
+
+          <a
+            href="mailto:official.suara2026@gmail.com"
+            className="p-3.5 flex items-center justify-between gap-2 hover:bg-[#F7FAFE] text-[#12233F]"
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <span className="text-[#013394]">✉️</span>
+              <span className="truncate">Kontak SUARA (official.suara2026@gmail.com)</span>
+            </span>
+            <span className="text-slate-400 shrink-0">›</span>
+          </a>
         </div>
 
         {/* Riwayat Donasi Section */}
@@ -288,21 +308,21 @@ export default function ProfileView() {
                 <div
                   key={d.id}
                   onClick={() => setSelectedReceipt(d)}
-                  className="bg-white p-3.5 rounded-2xl border border-[#D5E3F5] flex items-center justify-between cursor-pointer hover:border-[#013394] transition-all"
+                  className="bg-white p-3.5 rounded-2xl border border-[#D5E3F5] flex items-center justify-between gap-3 cursor-pointer hover:border-[#013394] transition-all"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-slate-100 shrink-0">
                       <Image src={d.campaignImage} alt={d.campaignTitle} fill className="object-cover" />
                     </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#12233F] max-w-[160px] truncate">
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-[#12233F] truncate">
                         {d.campaignTitle}
                       </div>
-                      <div className="text-[11px] text-slate-400">{d.date}</div>
+                      <div className="text-[11px] text-slate-400 truncate">{d.date}</div>
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <div className="text-xs font-black text-[#013394]">
                       Rp{d.amount.toLocaleString("id-ID")}
                     </div>
@@ -338,6 +358,7 @@ export default function ProfileView() {
             Logout
           </button>
         </div>
+        </div>
       </div>
 
       {/* Logout Confirmation Dialog (Screen 2) */}
@@ -369,7 +390,7 @@ export default function ProfileView() {
       {/* Tanda Terima Modal Popup */}
       {selectedReceipt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl max-h-[85dvh] overflow-y-auto animate-in zoom-in-95">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h4 className="font-bold text-sm text-[#12233F]">Tanda Terima Donasi</h4>
@@ -384,9 +405,9 @@ export default function ProfileView() {
             </div>
 
             <div className="space-y-2.5 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Campaign</span>
-                <span className="font-bold text-[#12233F] text-right">{selectedReceipt.campaignTitle}</span>
+              <div className="flex justify-between gap-3">
+                <span className="text-slate-400 shrink-0">Campaign</span>
+                <span className="font-bold text-[#12233F] text-right min-w-0 truncate">{selectedReceipt.campaignTitle}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Nominal</span>
@@ -425,7 +446,7 @@ export default function ProfileView() {
       {/* Digital Certificate Modal (US-15) */}
       {showCertificateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl border border-amber-200">
+          <div className="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl border border-amber-200 max-h-[85dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h4 className="font-black text-sm text-[#013394]">Sertifikat Digital SUARA</h4>
               <button onClick={() => setShowCertificateModal(false)}>✕</button>
@@ -468,7 +489,7 @@ export default function ProfileView() {
       {/* Share Level Card Modal (US-15) */}
       {showShareModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="w-full max-w-xs bg-white rounded-3xl p-6 space-y-4 shadow-2xl text-center">
+          <div className="w-full max-w-xs bg-white rounded-3xl p-6 space-y-4 shadow-2xl text-center max-h-[85dvh] overflow-y-auto">
             <h4 className="font-bold text-sm text-[#12233F]">Bagikan Pencapaian</h4>
 
             <div className="p-4 bg-[#013394] text-white rounded-2xl space-y-2">

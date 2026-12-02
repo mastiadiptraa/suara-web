@@ -13,7 +13,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[#F7FAFE]/95 backdrop-blur-md border-b border-[#D5E3F5]/60 transition-all">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Brand Logo */}
           <Logo size="md" />
 

@@ -11,6 +11,7 @@ import FeatureListSection from "@/modules/landing-page/components/FeatureListSec
 import CtaBanner from "@/modules/landing-page/components/CtaBanner";
 import LandingFooter from "@/modules/landing-page/components/LandingFooter";
 import LoginPromptSheet from "@/modules/landing-page/components/LoginPromptSheet";
+import FloatingQuickActions from "@/modules/landing-page/components/FloatingQuickActions";
 
 /**
  * Orkestrator tampilan utama Landing Page (US-01) persis mengikuti mo1-landing-page.html.
@@ -49,6 +50,8 @@ export default function LandingPageView() {
       </main>
 
       <LandingFooter />
+
+      <FloatingQuickActions />
 
       <LoginPromptSheet
         isOpen={isLoginSheetOpen}

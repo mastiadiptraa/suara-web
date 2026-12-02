@@ -72,7 +72,7 @@ export default function OtpInput({
   };
 
   return (
-    <div className="flex items-center justify-between gap-2 sm:gap-3 py-2">
+    <div className="grid grid-cols-6 gap-1.5 sm:gap-2.5 py-2">
       {[0, 1, 2, 3, 4, 5].map((index) => (
         <input
           key={index}
@@ -88,7 +88,7 @@ export default function OtpInput({
           onChange={(e) => handleChange(e, index)}
           onKeyDown={(e) => handleKeyDown(e, index)}
           onPaste={index === 0 ? handlePaste : undefined}
-          className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-bold rounded-[14px] border-2 transition-all outline-none ${
+          className={`w-full min-w-0 h-12 sm:h-14 text-center text-lg sm:text-2xl font-bold rounded-[12px] sm:rounded-[14px] border-2 transition-all outline-none ${
             hasError
               ? "border-[#C5221F] text-[#C5221F] bg-red-50/40 focus:ring-2 focus:ring-[#C5221F]/20"
               : value[index]

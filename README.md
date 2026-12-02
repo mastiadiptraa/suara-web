@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SUARA Web App
 
-## Getting Started
+Platform *donation-based crowdfunding* untuk pemulihan UMKM terdampak bencana.
 
-First, run the development server:
+---
 
+## Menjalankan Secara Lokal
+
+1. Pastikan dependensi terpasang:
+   ```bash
+   npm install
+   ```
+2. (Opsional untuk mode database aktif) Salin `.env.example` menjadi `.env` lalu isi `DATABASE_URL` dan `JWT_SECRET`.
+   - Jika `.env` / `DATABASE_URL` belum diisi, aplikasi tetap bisa dijalankan dalam mode demo lokal (`localStorage`).
+3. Jalankan server development:
+   ```bash
+   npm run dev
+   ```
+4. Buka [http://localhost:3000](http://localhost:3000) di browser.
+
+---
+
+## Menghubungkan Database PostgreSQL (Supabase / Neon) untuk Lokal & Vercel
+
+Skema database berada di `db/schema.prisma` menggunakan **Prisma ORM** dan **PostgreSQL**.
+
+### 1. Siapkan Database PostgreSQL Gratis (Supabase / Neon)
+- **Supabase:** Buat proyek baru → buka **Connect / Project Settings → Database** → salin *Connection String* (**Session Pooler / Transaction Pooler** untuk Vercel).
+- **Neon:** Buat proyek baru → salin connection string `postgresql://...?sslmode=require`.
+
+### 2. Isi `.env` Lokal & Dorong Skema ke Database
+Salin `.env.example` menjadi `.env`, isi `DATABASE_URL` dan `JWT_SECRET`, lalu jalankan:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx prisma generate
+npx prisma db push
+npm run db:seed
 ```
+Untuk mengecek koneksi database saat dev server berjalan, buka:
+- `http://localhost:3000/api/health`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Deploy ke Vercel
+1. Di **Vercel → Project Settings → General**, atur **Node.js Version** ke **20.x** atau **22.x LTS**.
+2. Di **Vercel → Project Settings → Environment Variables**, tambahkan:
+   - `DATABASE_URL` = URL PostgreSQL Supabase/Neon Anda
+   - `JWT_SECRET` = string acak minimal 32 karakter
+   - *(Opsional)* `NEXT_PUBLIC_QRIS_STATIC` = string payload QRIS statis merchant resmi
+3. Deploy — skrip `postinstall` dan `build` otomatis menjalankan `prisma generate`, dan aplikasi otomatis mengisi data awal bila tabel campaign masih kosong.

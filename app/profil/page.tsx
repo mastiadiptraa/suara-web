@@ -1,4 +1,5 @@
 import React from "react";
+import AppShell from "@/components/layout/AppShell";
 import ProfileView from "@/components/profile/ProfileView";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function ProfilePage() {
-  return <ProfileView />;
+  return (
+    <AppShell>
+      <ProfileView />
+    </AppShell>
+  );
 }

@@ -59,9 +59,9 @@ export default function LevelDetail() {
   ];
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-4xl mx-auto min-h-dvh bg-[#F7FAFE] pb-28 text-[#12233F]">
       {/* App Bar */}
-      <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
+      <div className="sticky top-0 md:static z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
         <Link
           href="/profil"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#013394] hover:bg-[#EAF3FC] px-2 py-1 rounded-full transition-colors"
@@ -129,6 +129,7 @@ export default function LevelDetail() {
                 Tingkatan Level
               </h2>
 
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {levels.map((lvl) => {
                 const isCurrent = levelInfo.levelName === lvl.name;
                 return (
@@ -176,6 +177,7 @@ export default function LevelDetail() {
                   </div>
                 );
               })}
+              </div>
             </div>
 
             {/* Refund & Level Calculation Note */}

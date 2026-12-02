@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 .suara-landing-root {
   --primary-blue: #0D3894;
@@ -17,17 +17,26 @@
   --radius-md: 14px;
   --radius-pill: 9999px;
 
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-dark);
   background-color: var(--bg-light);
   line-height: 1.5;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.suara-landing-root *,
+.suara-landing-root *::before,
+.suara-landing-root *::after {
+  box-sizing: border-box;
 }
 
 .suara-landing-root .lp-container {
   width: 100%;
-  max-width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 64px;
+  padding: 0 clamp(20px, 4vw, 48px);
 }
 
 /* Buttons */
@@ -57,7 +66,7 @@
 }
 
 .suara-landing-root .lp-btn-outline-white {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.45);
   color: #FFFFFF;
   padding: 12px 24px;
@@ -74,6 +83,8 @@
   color: var(--text-dark);
   padding: 10px 22px;
   font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .suara-landing-root .lp-btn-outline-dark:hover {
@@ -98,29 +109,32 @@
 .suara-landing-root .hero-wrapper {
   position: relative;
   background:
-    linear-gradient(95deg, rgba(6, 26, 74, 0.96) 0%, rgba(11, 46, 122, 0.86) 48%, rgba(13, 56, 148, 0.35) 100%),
-    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat,
+    linear-gradient(95deg, rgba(6, 26, 74, 0.96) 0%, rgba(11, 46, 122, 0.86) 48%, rgba(13, 56, 148, 0.4) 100%),
     url('/images/hero-landscape.svg') center/cover no-repeat;
   color: #FFFFFF;
-  min-height: 760px;
+  min-height: 700px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding-bottom: 44px;
+  overflow-x: clip;
 }
 
 .suara-landing-root .lp-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 28px;
-  padding-bottom: 20px;
+  gap: 12px;
+  padding-top: 24px;
+  padding-bottom: 18px;
+  min-width: 0;
 }
 
 .suara-landing-root .nav-left {
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: clamp(18px, 2.5vw, 40px);
+  min-width: 0;
 }
 
 .suara-landing-root .brand-logo {
@@ -132,21 +146,23 @@
   letter-spacing: 0.04em;
   color: #FFFFFF;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .suara-landing-root .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(14px, 1.9vw, 28px);
   list-style: none;
 }
 
 .suara-landing-root .nav-links a {
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
   transition: color 0.2s;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .suara-landing-root .nav-links a:hover {
@@ -156,86 +172,116 @@
 .suara-landing-root .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .suara-landing-root .nav-actions .lp-btn-outline-white {
-  padding: 9px 22px;
+  padding: 9px 20px;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .suara-landing-root .nav-actions .lp-btn-yellow {
-  padding: 9px 20px;
+  padding: 9px 18px;
   font-size: 13px;
+  white-space: nowrap;
+}
+
+.suara-landing-root .lp-mobile-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.suara-landing-root .lp-mobile-drawer {
+  background: rgba(7, 33, 92, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 14px;
+  margin-bottom: 16px;
 }
 
 .suara-landing-root .hero-content {
   max-width: 620px;
-  margin-top: 40px;
-  margin-bottom: 48px;
+  margin-top: 32px;
+  margin-bottom: 44px;
 }
 
 .suara-landing-root .hero-eyebrow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 18px;
 }
 
 .suara-landing-root .hero-eyebrow::before {
   content: "";
   display: inline-block;
-  width: 28px;
+  width: 24px;
   height: 2px;
   background-color: var(--accent-yellow);
   flex-shrink: 0;
 }
 
 .suara-landing-root .hero-title {
-  font-size: 54px;
+  font-size: 52px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   color: #FFFFFF;
 }
 
 .suara-landing-root .hero-highlight {
   display: inline-block;
+  max-width: 100%;
   background-color: var(--accent-yellow);
   color: var(--dark-navy);
-  padding: 2px 18px 6px;
-  border-radius: 16px;
+  padding: 2px 16px 6px;
+  border-radius: 14px;
   margin-top: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .suara-landing-root .hero-subtitle {
   font-size: 16px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
   max-width: 490px;
-  margin-bottom: 34px;
+  margin-bottom: 30px;
 }
 
 .suara-landing-root .hero-cta-group {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .suara-landing-root .trust-bar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: rgba(11, 37, 94, 0.55);
+  background: rgba(11, 37, 94, 0.58);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
-  padding: 18px 0;
+  padding: 16px 0;
 }
 
 .suara-landing-root .trust-item {
@@ -247,6 +293,7 @@
   font-weight: 600;
   color: #FFFFFF;
   border-right: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0 12px;
 }
 
 .suara-landing-root .trust-item:last-child {
@@ -262,7 +309,7 @@
 
 /* 2. Tentang SUARA */
 .suara-landing-root .section-tentang {
-  padding: 96px 0;
+  padding: 88px 0;
   background-color: var(--bg-light);
 }
 
@@ -270,8 +317,8 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 40px;
-  margin-bottom: 52px;
+  gap: 36px;
+  margin-bottom: 44px;
 }
 
 .suara-landing-root .section-title-blue {
@@ -287,20 +334,20 @@
   font-size: 15px;
   line-height: 1.65;
   color: var(--text-muted);
-  padding-top: 6px;
+  padding-top: 4px;
 }
 
 .suara-landing-root .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 24px;
   position: relative;
 }
 
 .suara-landing-root .step-card {
   background: var(--bg-white);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 28px;
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(226, 232, 240, 0.7);
   position: relative;
@@ -310,8 +357,8 @@
   content: "";
   position: absolute;
   top: 50%;
-  right: -28px;
-  width: 28px;
+  right: -24px;
+  width: 24px;
   border-top: 2px dashed #CBD5E1;
   z-index: 1;
 }
@@ -320,12 +367,12 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .suara-landing-root .icon-circle-blue {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background-color: var(--primary-blue);
   color: #FFFFFF;
@@ -344,7 +391,7 @@
   font-size: 20px;
   font-weight: 800;
   color: var(--primary-blue);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .suara-landing-root .step-card p {
@@ -356,34 +403,34 @@
 /* 3. Angka & Transparansi */
 .suara-landing-root .section-transparansi {
   background-color: var(--bg-light);
-  padding-bottom: 96px;
+  padding-bottom: 88px;
 }
 
 .suara-landing-root .stats-banner {
   background: radial-gradient(circle at 88% 85%, #1545AD 0%, #0D3894 55%, #0A2E7A 100%);
-  padding: 64px 0;
-  margin-bottom: 72px;
+  padding: 56px 0;
+  margin-bottom: 64px;
 }
 
 .suara-landing-root .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 20px;
 }
 
 .suara-landing-root .stat-box {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
-  padding: 32px 28px;
+  padding: 28px 24px;
 }
 
 .suara-landing-root .stat-number {
-  font-size: 46px;
+  font-size: 44px;
   font-weight: 800;
   color: var(--accent-yellow);
   line-height: 1.1;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .suara-landing-root .stat-label {
@@ -393,19 +440,19 @@
 }
 
 .suara-landing-root .trust-cards-header {
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .suara-landing-root .trust-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 24px;
 }
 
 .suara-landing-root .trust-card {
   background: var(--bg-white);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 28px;
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(226, 232, 240, 0.7);
   position: relative;
@@ -438,7 +485,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .suara-landing-root .trust-card h3 {
@@ -452,12 +499,11 @@
   font-size: 14px;
   color: var(--text-muted);
   line-height: 1.6;
-  max-width: 240px;
 }
 
 /* 4. Campaign Terkini */
 .suara-landing-root .section-campaign {
-  padding: 84px 0 96px;
+  padding: 80px 0 88px;
   background-color: #F1F5FB;
 }
 
@@ -465,33 +511,35 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
   gap: 16px;
 }
 
 .suara-landing-root .campaign-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 24px;
 }
 
 .suara-landing-root .campaign-card {
   background: var(--bg-white);
   border-radius: var(--radius-lg);
-  padding: 16px 16px 24px;
+  padding: 14px 14px 22px;
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(226, 232, 240, 0.8);
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .suara-landing-root .campaign-img-wrap {
   position: relative;
   width: 100%;
-  height: 230px;
+  height: 220px;
   border-radius: 14px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .suara-landing-root .campaign-img {
@@ -501,10 +549,11 @@
 }
 
 .suara-landing-root .campaign-body {
-  padding: 0 8px;
+  padding: 0 6px;
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .suara-landing-root .campaign-tag {
@@ -515,22 +564,25 @@
 }
 
 .suara-landing-root .campaign-title {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--text-dark);
   margin-bottom: 4px;
   text-decoration: none;
+  overflow-wrap: break-word;
 }
 
 .suara-landing-root .campaign-location {
   font-size: 13px;
   color: var(--text-muted);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  overflow-wrap: break-word;
 }
 
 .suara-landing-root .campaign-funding {
   font-size: 14px;
   margin-bottom: 10px;
+  overflow-wrap: break-word;
 }
 
 .suara-landing-root .campaign-funding strong {
@@ -561,9 +613,11 @@
 .suara-landing-root .campaign-meta {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 12px;
   color: var(--text-muted);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .suara-landing-root .campaign-card .lp-btn-blue-full {
@@ -572,24 +626,26 @@
 
 /* 5. Fitur Utama */
 .suara-landing-root .section-fitur {
-  padding: 96px 0;
+  padding: 88px 0;
   background-color: var(--bg-light);
 }
 
 .suara-landing-root .fitur-header {
-  margin-bottom: 44px;
+  margin-bottom: 36px;
 }
 
 .suara-landing-root .fitur-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 24px;
 }
 
 .suara-landing-root .fitur-card {
+  width: 100%;
+  min-width: 0;
   background: var(--bg-white);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 28px;
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(226, 232, 240, 0.8);
   display: flex;
@@ -612,8 +668,8 @@
   position: absolute;
   bottom: -20px;
   right: -20px;
-  width: 140px;
-  height: 140px;
+  width: 130px;
+  height: 130px;
   background-color: #F8FAFC;
   border-radius: 32px;
   z-index: 0;
@@ -622,7 +678,7 @@
 .suara-landing-root .fitur-top {
   position: relative;
   z-index: 1;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 
 .suara-landing-root .icon-square-blue {
@@ -634,7 +690,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .suara-landing-root .fitur-card h3 {
@@ -736,32 +792,32 @@
 /* 6. CTA & Footer */
 .suara-landing-root .cta-section-wrapper {
   background-color: var(--bg-light);
-  padding-top: 20px;
-  padding-bottom: 80px;
+  padding-top: 12px;
+  padding-bottom: 72px;
 }
 
 .suara-landing-root .cta-banner {
   background: radial-gradient(circle at 82% 85%, #1649B8 0%, #0D3894 55%, #092B75 100%);
   border-radius: 24px;
-  padding: 64px 72px;
+  padding: 56px 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 40px;
+  gap: 36px;
   color: #FFFFFF;
 }
 
 .suara-landing-root .cta-banner-text h2 {
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 800;
   line-height: 1.2;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   color: #FFFFFF;
 }
 
 .suara-landing-root .cta-banner-text p {
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .suara-landing-root .cta-banner-actions {
@@ -779,46 +835,64 @@
 .suara-landing-root .lp-footer {
   background-color: var(--dark-navy);
   color: #FFFFFF;
-  padding: 64px 0 72px;
+  padding: 56px 0 64px;
 }
 
 .suara-landing-root .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 48px;
+  gap: 40px;
 }
 
 .suara-landing-root .footer-brand p {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.78);
-  margin-top: 16px;
-  max-width: 260px;
+  margin-top: 14px;
+  max-width: 280px;
   line-height: 1.6;
+}
+
+.suara-landing-root .footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-yellow);
+  text-decoration: none;
+  word-break: break-word;
+  transition: opacity 0.2s;
+}
+
+.suara-landing-root .footer-contact-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
 }
 
 .suara-landing-root .footer-disclaimer {
   font-size: 12px !important;
-  color: rgba(255, 255, 255, 0.5) !important;
-  margin-top: 20px !important;
+  color: rgba(255, 255, 255, 0.52) !important;
+  margin-top: 16px !important;
 }
 
 .suara-landing-root .footer-col h4 {
   font-size: 14px;
   font-weight: 700;
   color: #FFFFFF;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .suara-landing-root .footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   list-style: none;
 }
 
 .suara-landing-root .footer-col a {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   transition: color 0.2s;
   text-decoration: none;
 }
@@ -827,26 +901,185 @@
   color: var(--accent-yellow);
 }
 
-/* Responsive */
-@media (max-width: 992px) {
+.suara-landing-root .step-card,
+.suara-landing-root .trust-card,
+.suara-landing-root .stat-box,
+.suara-landing-root .footer-brand,
+.suara-landing-root .footer-col {
+  min-width: 0;
+}
+
+/* =========================================
+   FLOATING WHATSAPP & BACK TO TOP BUTTONS
+   ========================================= */
+@keyframes lp-wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.suara-landing-root .lp-floating-actions {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.suara-landing-root .lp-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    opacity 0.28s ease,
+    background-color 0.22s ease,
+    height 0.28s ease,
+    margin-top 0.28s ease;
+}
+
+.suara-landing-root .lp-fab-whatsapp {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  background-color: #25D366;
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36);
+}
+
+.suara-landing-root .lp-fab-whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: lp-wa-pulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  pointer-events: none;
+}
+
+.suara-landing-root .lp-fab-whatsapp:hover {
+  transform: scale(1.1);
+  background-color: #1EBE5D;
+  box-shadow: 0 14px 28px rgba(37, 211, 102, 0.48);
+}
+
+.suara-landing-root .lp-fab-whatsapp:focus-visible,
+.suara-landing-root .lp-fab-top:focus-visible {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+.suara-landing-root .lp-fab-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background-color: var(--dark-navy);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(7, 33, 92, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.suara-landing-root .lp-fab-whatsapp:hover .lp-fab-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.suara-landing-root .lp-fab-top {
+  width: 48px;
+  height: 0;
+  margin-top: 0;
+  padding: 0;
+  border: 0 solid transparent;
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--primary-blue);
+  color: #FFFFFF;
+}
+
+.suara-landing-root .lp-fab-top.is-visible {
+  height: 48px;
+  margin-top: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  box-shadow: 0 10px 24px rgba(13, 56, 148, 0.28);
+  cursor: pointer;
+}
+
+.suara-landing-root .lp-fab-top.is-visible:hover {
+  transform: translateY(-2px) scale(1.08);
+  background-color: var(--primary-blue-hover);
+  box-shadow: 0 14px 28px rgba(13, 56, 148, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suara-landing-root .lp-fab-whatsapp::before {
+    animation: none;
+  }
+
+  .suara-landing-root .lp-fab {
+    transition: opacity 0.15s ease;
+  }
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS (STRICT DESCENDING ORDER)
+   ========================================= */
+@media (max-width: 1024px) {
+  .suara-landing-root .lp-container {
+    padding: 0 28px;
+  }
+
   .suara-landing-root .nav-links {
     display: none;
   }
 
+  .suara-landing-root .lp-mobile-toggle {
+    display: inline-flex;
+  }
+
   .suara-landing-root .hero-title {
-    font-size: 40px;
+    font-size: clamp(32px, 5vw, 42px);
   }
 
   .suara-landing-root .tentang-header {
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
+    margin-bottom: 32px;
   }
 
   .suara-landing-root .steps-grid,
   .suara-landing-root .trust-cards-grid,
   .suara-landing-root .campaign-grid,
   .suara-landing-root .fitur-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .suara-landing-root .step-card:not(:last-child)::after {
@@ -854,112 +1087,67 @@
   }
 
   .suara-landing-root .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .suara-landing-root .cta-banner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 40px 32px;
+    padding: 36px 28px;
+    gap: 24px;
   }
 
   .suara-landing-root .cta-banner-actions {
     width: 100%;
+    min-width: 0;
   }
 
   .suara-landing-root .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
   }
 }
 
-@media (max-width: 600px) {
-  .suara-landing-root .hero-wrapper {
-    min-height: 640px;
-  }
-
-  .suara-landing-root .hero-title {
-    font-size: 34px;
-  }
-
-  .suara-landing-root .trust-bar {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .suara-landing-root .trust-item {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    padding-bottom: 10px;
-    justify-content: flex-start;
-  }
-
-  .suara-landing-root .trust-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .suara-landing-root .stats-grid,
-  .suara-landing-root .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* =========================================
-   RESPONSIVE MOBILE (LAYAR HP & TABLET)
-   ========================================= */
 @media (max-width: 768px) {
-
-  /* 1. Perkecil jarak pinggir container agar layar HP tidak sempit */
   .suara-landing-root .lp-container {
-    padding: 0 20px;
+    padding: 0 18px;
   }
 
-  /* 2. Rapikan Navbar & cegah tombol Masuk / Buat akun terlipat lonjong */
   .suara-landing-root .lp-navbar {
-    padding-top: 18px;
-    padding-bottom: 16px;
-    gap: 10px;
-  }
-
-  .suara-landing-root .nav-left {
-    gap: 12px;
-  }
-
-  .suara-landing-root .nav-links {
-    display: none;
-    /* Sembunyikan link menu tengah di HP */
-  }
-
-  .suara-landing-root .brand-logo {
-    font-size: 18px;
+    padding-top: 16px;
+    padding-bottom: 14px;
   }
 
   .suara-landing-root .nav-actions {
-    gap: 8px;
+    gap: 6px;
   }
 
   .suara-landing-root .nav-actions .lp-btn-outline-white,
   .suara-landing-root .nav-actions .lp-btn-yellow {
-    white-space: nowrap;
-    padding: 8px 14px;
+    padding: 7px 12px;
     font-size: 12px;
   }
 
-  /* 3. Sesuaikan ukuran Hero Title & jarak konten */
   .suara-landing-root .hero-wrapper {
     min-height: auto;
-    padding-bottom: 32px;
+    padding-bottom: 28px;
   }
 
   .suara-landing-root .hero-content {
-    margin-top: 24px;
-    margin-bottom: 32px;
+    margin-top: 18px;
+    margin-bottom: 28px;
+  }
+
+  .suara-landing-root .hero-eyebrow {
+    font-size: 12px;
+    margin-bottom: 12px;
   }
 
   .suara-landing-root .hero-title {
-    font-size: 32px;
-    line-height: 1.22;
+    font-size: clamp(26px, 7.2vw, 34px);
+    line-height: 1.2;
+    margin-bottom: 16px;
   }
 
   .suara-landing-root .hero-highlight {
@@ -969,7 +1157,7 @@
 
   .suara-landing-root .hero-subtitle {
     font-size: 14px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
 
   .suara-landing-root .hero-cta-group {
@@ -979,26 +1167,22 @@
 
   .suara-landing-root .hero-cta-group .lp-btn {
     width: 100%;
+    min-height: 46px;
     justify-content: center;
   }
 
-  /* 4. Ubah bar kepercayaan & grid kartu menjadi 1 kolom vertikal di HP */
-  .suara-landing-root .trust-bar,
-  .suara-landing-root .steps-grid,
-  .suara-landing-root .stats-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
   .suara-landing-root .trust-bar {
-    padding: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 16px;
   }
 
   .suara-landing-root .trust-item {
     justify-content: flex-start;
     border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0 0 10px;
+    font-size: 13px;
   }
 
   .suara-landing-root .trust-item:last-child {
@@ -1006,17 +1190,217 @@
     padding-bottom: 0;
   }
 
-  .suara-landing-root .tentang-header {
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 32px;
+  .suara-landing-root .section-tentang {
+    padding: 48px 0;
   }
 
   .suara-landing-root .section-title-blue {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .suara-landing-root .tentang-desc {
+    font-size: 14px;
+  }
+
+  .suara-landing-root .steps-grid,
+  .suara-landing-root .trust-cards-grid,
+  .suara-landing-root .campaign-grid,
+  .suara-landing-root .fitur-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .suara-landing-root .step-card,
+  .suara-landing-root .trust-card,
+  .suara-landing-root .fitur-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .suara-landing-root .section-transparansi {
+    padding-bottom: 48px;
+  }
+
+  .suara-landing-root .stats-banner {
+    padding: 36px 0;
+    margin-bottom: 40px;
+  }
+
+  .suara-landing-root .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .suara-landing-root .stat-box {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .suara-landing-root .stat-number {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+
+  .suara-landing-root .stat-label {
+    font-size: 12px;
+  }
+
+  .suara-landing-root .trust-cards-header {
+    margin-bottom: 20px;
+  }
+
+  .suara-landing-root .section-campaign {
+    padding: 44px 0 52px;
+  }
+
+  .suara-landing-root .campaign-header {
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+
+  .suara-landing-root .campaign-header .lp-btn-outline-dark {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .suara-landing-root .campaign-img-wrap {
+    height: 196px;
+  }
+
+  .suara-landing-root .section-fitur {
+    padding: 48px 0;
+  }
+
+  .suara-landing-root .fitur-header {
+    margin-bottom: 24px;
+  }
+
+  .suara-landing-root .fitur-top {
+    margin-bottom: 18px;
+  }
+
+  .suara-landing-root .cta-section-wrapper {
+    padding-top: 8px;
+    padding-bottom: 44px;
+  }
+
+  .suara-landing-root .cta-banner {
+    padding: 28px 20px;
+    border-radius: 20px;
+    gap: 20px;
+  }
+
+  .suara-landing-root .cta-banner-text h2 {
     font-size: 26px;
   }
 
-  .suara-landing-root .step-card:not(:last-child)::after {
+  .suara-landing-root .cta-banner-text p {
+    font-size: 14px;
+  }
+
+  .suara-landing-root .lp-footer {
+    padding: 40px 0 88px;
+  }
+
+  .suara-landing-root .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .suara-landing-root .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .suara-landing-root .lp-floating-actions {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .suara-landing-root .lp-fab-tooltip {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .suara-landing-root .lp-container {
+    padding: 0 16px;
+  }
+
+  .suara-landing-root .lp-navbar {
+    padding-top: 14px;
+    padding-bottom: 12px;
+    gap: 8px;
+  }
+
+  .suara-landing-root .nav-left {
+    gap: 10px;
+  }
+
+  .suara-landing-root .nav-actions .lp-btn-outline-white,
+  .suara-landing-root .nav-actions .lp-btn-yellow {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .suara-landing-root .lp-mobile-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .suara-landing-root .hero-title {
+    font-size: clamp(24px, 7vw, 31px);
+  }
+
+  .suara-landing-root .section-title-blue {
+    font-size: clamp(21px, 5.8vw, 24px);
+  }
+
+  .suara-landing-root .campaign-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .suara-landing-root .campaign-img-wrap {
+    height: 188px;
+  }
+
+  .suara-landing-root .campaign-funding {
+    font-size: 13px;
+  }
+
+  .suara-landing-root .stats-grid {
+    gap: 10px;
+  }
+
+  .suara-landing-root .stat-box {
+    padding: 15px 12px;
+  }
+
+  .suara-landing-root .stat-number {
+    font-size: 28px;
+  }
+
+  .suara-landing-root .lp-fab-whatsapp {
+    width: 48px;
+    height: 48px;
+  }
+
+  .suara-landing-root .lp-fab-top.is-visible {
+    width: 44px;
+    height: 44px;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .suara-landing-root .nav-actions .lp-btn-outline-white,
+  .suara-landing-root .nav-actions .lp-btn-yellow {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .suara-landing-root .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
