@@ -1,18 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 
-export default function ImpactTrackerView({ initialCampaignId }: { initialCampaignId?: string }) {
-  const { campaigns, donations } = useApp();
+export default function ImpactTrackerView({
+  initialCampaignId,
+}: {
+  initialCampaignId?: string;
+}) {
+  const { campaigns, donations, recipientUpdates } = useApp();
 
   const [selectedCampaignId, setSelectedCampaignId] = useState<string>(
     initialCampaignId || "bu-siti"
   );
-  const [selectedPhoto, setSelectedPhoto] = useState<{ src: string; caption: string } | null>(null);
-  const [activeTab, setActiveTab] = useState<"ringkasan" | "penyaluran" | "galeri" | "timeline">("ringkasan");
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(
+    null
+  );
+  const [activeTab, setActiveTab] = useState<
+    "ringkasan" | "penyaluran" | "galeri" | "timeline"
+  >("ringkasan");
   const [showNotaModal, setShowNotaModal] = useState<string | null>(null);
 
   const campaign =
@@ -22,58 +30,111 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
     .filter((d) => d.campaignId === campaign.id && d.status === "Berhasil")
     .reduce((acc, curr) => acc + curr.amount, 0);
 
-  // Gallery demo items
-  const galleryPhotos = [
-    {
-      src: "/images/bu-siti.jpg",
-      tag: "Sebelum",
-      caption: "Kondisi warung rusak parah setelah terendam banjir bandang (2 Nov 2026)",
-    },
-    {
-      src: "/images/pak-joko.svg",
-      tag: "Sesudah",
-      caption: "Pemberian etalase baru dan penataan kembali stok sembako (12 Nov 2026)",
-    },
-    {
-      src: "/images/pak-syamsul.svg",
-      tag: "Kegiatan usaha",
-      caption: "Bu Siti melayani pembeli pertama setelah warung dibuka kembali (20 Nov 2026)",
-    },
-  ];
+  // Merge newly approved recipient updates for this campaign with baseline gallery items
+  const approvedRecipientPhotos = useMemo(() => {
+    return recipientUpdates
+      .filter(
+        (u) =>
+          u.campaignId === campaign.id &&
+          u.status === "Ditampilkan" &&
+          u.id !== "upd-default-1"
+      )
+      .flatMap((u) =>
+        u.photos.map((photo) => ({
+          src: photo.dataUrl,
+          tag: u.updateType,
+          caption: `${u.caption} (${u.photoDate || u.createdAt})`,
+        }))
+      );
+  }, [recipientUpdates, campaign.id]);
 
-  const timelineUpdates = [
-    {
-      date: "20 Nov 2026",
-      title: "Usaha buka kembali",
-      desc: "Warung sudah menerima pelanggan dan kembali beroperasi normal.",
-    },
-    {
-      date: "12 Nov 2026",
-      title: "Dana disalurkan tahap 2",
-      desc: "Pengadaan rak dan etalase baru selesai dipasang.",
-    },
-    {
-      date: "2 Nov 2026",
-      title: "Dana disalurkan tahap 1",
-      desc: "Penyaluran bahan baku dan sembako darurat.",
-    },
-    {
-      date: "1 Nov 2026",
-      title: "Campaign terpenuhi",
-      desc: "Target dana tercapai berkat dukungan para donatur.",
-    },
-  ];
+  const galleryPhotos = useMemo(
+    () => [
+      ...approvedRecipientPhotos,
+      {
+        src: "/images/bu-siti.jpg",
+        tag: "Sebelum",
+        caption:
+          "Kondisi warung rusak parah setelah terendam banjir bandang (2 Nov 2026)",
+      },
+      {
+        src: "/images/pak-joko.svg",
+        tag: "Sesudah",
+        caption:
+          "Pemberian etalase baru dan penataan kembali stok sembako (12 Nov 2026)",
+      },
+      {
+        src: "/images/hero-bu-siti.png",
+        tag: "Kegiatan usaha",
+        caption:
+          "Bu Siti melayani pembeli pertama setelah warung dibuka kembali (20 Nov 2026)",
+      },
+    ],
+    [approvedRecipientPhotos]
+  );
+
+  const timelineUpdates = useMemo(() => {
+    const dynamicUpdates = recipientUpdates
+      .filter(
+        (u) =>
+          u.campaignId === campaign.id &&
+          u.status === "Ditampilkan" &&
+          u.id !== "upd-default-1"
+      )
+      .map((u) => ({
+        date: u.photoDate || u.createdAt,
+        title: u.updateType,
+        desc: u.caption,
+      }));
+
+    return [
+      ...dynamicUpdates,
+      {
+        date: "20 Nov 2026",
+        title: "Usaha buka kembali",
+        desc: "Warung sudah menerima pelanggan dan kembali beroperasi normal.",
+      },
+      {
+        date: "12 Nov 2026",
+        title: "Dana disalurkan tahap 2",
+        desc: "Pengadaan rak dan etalase baru selesai dipasang.",
+      },
+      {
+        date: "2 Nov 2026",
+        title: "Dana disalurkan tahap 1",
+        desc: "Penyaluran bahan baku dan sembako darurat.",
+      },
+      {
+        date: "1 Nov 2026",
+        title: "Campaign terpenuhi",
+        desc: "Target dana tercapai berkat dukungan para donatur.",
+      },
+    ];
+  }, [recipientUpdates, campaign.id]);
+
+  const activePhoto =
+    selectedPhotoIndex !== null ? galleryPhotos[selectedPhotoIndex] : null;
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-4xl mx-auto min-h-dvh bg-[#F7FAFE] pb-28 text-[#12233F]">
       {/* App Bar */}
-      <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
+      <div className="sticky top-0 md:static z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
         <Link
           href="/profil"
           className="inline-flex items-center gap-1 text-xs font-semibold text-[#013394]"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2.5"
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
           Kembali
         </Link>
@@ -86,26 +147,36 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
         <div className="bg-white p-3.5 rounded-2xl border border-[#D5E3F5] grid grid-cols-2 gap-3 text-center shadow-sm">
           <div>
             <div className="text-xl font-black text-[#013394]">2</div>
-            <div className="text-[11px] text-slate-500 font-medium">Usaha dibantu</div>
+            <div className="text-[11px] text-slate-500 font-medium">
+              Usaha dibantu
+            </div>
           </div>
           <div>
             <div className="text-xl font-black text-emerald-600">1</div>
-            <div className="text-[11px] text-slate-500 font-medium">Usaha pulih</div>
+            <div className="text-[11px] text-slate-500 font-medium">
+              Usaha pulih
+            </div>
           </div>
         </div>
 
         {/* Campaign Switcher Pills */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-[#3A4B66]">Pilih Usaha Yang Kamu Dukung:</label>
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-            {campaigns.slice(0, 2).map((c) => (
+          <label className="text-xs font-bold text-[#3A4B66] block">
+            Pilih Usaha yang Kamu Dukung:
+          </label>
+          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {campaigns.slice(0, 3).map((c) => (
               <button
                 key={c.id}
-                onClick={() => setSelectedCampaignId(c.id)}
-                className={`py-2 px-3 rounded-xl border text-xs font-bold whitespace-nowrap transition-all ${
+                type="button"
+                onClick={() => {
+                  setSelectedCampaignId(c.id);
+                  setSelectedPhotoIndex(null);
+                }}
+                className={`py-2 px-3 rounded-xl border text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                   selectedCampaignId === c.id
                     ? "bg-[#013394] text-white border-[#013394] shadow-sm"
-                    : "bg-white text-slate-700 border-[#D5E3F5]"
+                    : "bg-white text-slate-700 border-[#D5E3F5] hover:border-[#013394]"
                 }`}
               >
                 {c.title}
@@ -114,17 +185,27 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
           </div>
         </div>
 
-        {/* Sub-navigation tabs */}
-        <div className="flex bg-slate-200/60 p-1 rounded-xl text-xs font-semibold">
-          {(["ringkasan", "penyaluran", "galeri", "timeline"] as const).map((tab) => (
+        {/* Sub-navigation tabs (fits cleanly on 320px+ mobile) */}
+        <div className="grid grid-cols-4 gap-1 bg-slate-200/60 p-1 rounded-xl text-[11px] sm:text-xs font-semibold">
+          {(
+            [
+              { key: "ringkasan", label: "Ringkasan" },
+              { key: "penyaluran", label: "Penyaluran" },
+              { key: "galeri", label: "Galeri" },
+              { key: "timeline", label: "Timeline" },
+            ] as const
+          ).map((tab) => (
             <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`flex-1 py-1.5 rounded-lg capitalize transition-all ${
-                activeTab === tab ? "bg-white text-[#013394] shadow-sm" : "text-slate-600"
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              className={`py-2 px-1 rounded-lg truncate transition-all ${
+                activeTab === tab.key
+                  ? "bg-white text-[#013394] shadow-sm font-bold"
+                  : "text-slate-600"
               }`}
             >
-              {tab}
+              {tab.label}
             </button>
           ))}
         </div>
@@ -133,11 +214,15 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
         {activeTab === "ringkasan" && (
           <div className="space-y-4">
             <div className="bg-white p-4 rounded-2xl border border-[#D5E3F5] space-y-3 shadow-sm">
-              <h2 className="text-sm font-bold text-[#12233F]">{campaign.title}</h2>
+              <h2 className="text-sm font-bold text-[#12233F]">
+                {campaign.title}
+              </h2>
 
               <div className="space-y-1">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-500 font-medium">Dana terkumpul</span>
+                <div className="flex justify-between gap-2 text-xs">
+                  <span className="text-slate-500 font-medium">
+                    Dana terkumpul
+                  </span>
                   <span className="font-bold text-[#013394]">
                     Rp{campaign.collectedAmount.toLocaleString("id-ID")}
                   </span>
@@ -148,7 +233,10 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
                     style={{
                       width: `${Math.min(
                         100,
-                        Math.round((campaign.collectedAmount / campaign.targetAmount) * 100)
+                        Math.round(
+                          (campaign.collectedAmount / campaign.targetAmount) *
+                            100
+                        )
                       )}%`,
                     }}
                   />
@@ -158,11 +246,14 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
                 </div>
               </div>
 
-              {/* Tahap Dana Breakdown */}
               <div className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-center text-xs">
                 <div className="p-2.5 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5]">
-                  <div className="text-[10px] text-slate-400">Sisa dana tersisa</div>
-                  <div className="text-sm font-black text-[#013394]">Rp6.200.000</div>
+                  <div className="text-[10px] text-slate-400">
+                    Sisa dana tersisa
+                  </div>
+                  <div className="text-sm font-black text-[#013394]">
+                    Rp6.200.000
+                  </div>
                 </div>
                 <div className="p-2.5 bg-[#F7FAFE] rounded-xl border border-[#D5E3F5]">
                   <div className="text-[10px] text-slate-400">Kontribusimu</div>
@@ -173,8 +264,10 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
               </div>
 
               <div className="p-2.5 bg-blue-50/60 rounded-xl text-[11px] text-slate-500 flex items-center gap-1.5">
-                <span>ⓘ</span>
-                <span>Kontribusimu hanya terlihat olehmu untuk menjaga kenyamanan.</span>
+                <span className="shrink-0">ⓘ</span>
+                <span>
+                  Kontribusimu hanya terlihat olehmu untuk menjaga kenyamanan.
+                </span>
               </div>
             </div>
 
@@ -189,82 +282,108 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
 
         {/* 2. PENYALURAN & PENGGUNAAN DANA */}
         {activeTab === "penyaluran" && (
-          <div className="space-y-4">
-            {/* Riwayat Penyaluran */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white p-4 rounded-2xl border border-[#D5E3F5] space-y-3 shadow-sm">
               <h2 className="text-xs font-bold uppercase tracking-wider text-[#3A4B66]">
                 Riwayat penyaluran dana
               </h2>
               <div className="space-y-2 text-xs divide-y divide-slate-100">
-                <div className="pt-2 flex justify-between items-center">
-                  <div>
+                <div className="pt-2 flex justify-between items-center gap-3">
+                  <div className="min-w-0">
                     <div className="font-bold text-[#12233F]">2 Nov 2026</div>
-                    <div className="text-[11px] text-slate-400">Tahap 1: pembelian bahan baku</div>
+                    <div className="text-[11px] text-slate-400">
+                      Tahap 1: pembelian bahan baku
+                    </div>
                   </div>
-                  <span className="font-bold text-[#013394]">Rp5.000.000</span>
+                  <span className="font-bold text-[#013394] shrink-0">
+                    Rp5.000.000
+                  </span>
                 </div>
-                <div className="pt-2 flex justify-between items-center">
-                  <div>
+                <div className="pt-2 flex justify-between items-center gap-3">
+                  <div className="min-w-0">
                     <div className="font-bold text-[#12233F]">12 Nov 2026</div>
-                    <div className="text-[11px] text-slate-400">Tahap 2: perbaikan rak & etalase</div>
+                    <div className="text-[11px] text-slate-400">
+                      Tahap 2: perbaikan rak &amp; etalase
+                    </div>
                   </div>
-                  <span className="font-bold text-[#013394]">Rp2.250.000</span>
+                  <span className="font-bold text-[#013394] shrink-0">
+                    Rp2.250.000
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Penggunaan Dana Categories */}
             <div className="bg-white p-4 rounded-2xl border border-[#D5E3F5] space-y-3 shadow-sm">
               <h2 className="text-xs font-bold uppercase tracking-wider text-[#3A4B66]">
                 Kategori Penggunaan Dana
               </h2>
 
               <div className="space-y-3 text-xs">
-                {/* Item 1 */}
                 <div className="space-y-1">
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-[#12233F]">Bahan baku sembako</span>
-                    <span className="font-bold text-[#013394]">Rp4.000.000 (55%)</span>
+                  <div className="flex justify-between items-baseline gap-2 flex-wrap">
+                    <span className="font-bold text-[#12233F]">
+                      Bahan baku sembako
+                    </span>
+                    <span className="font-bold text-[#013394]">
+                      Rp4.000.000 (55%)
+                    </span>
                   </div>
                   <div className="w-full bg-[#EAF3FC] h-1.5 rounded-full overflow-hidden">
                     <div className="bg-[#013394] h-full rounded-full w-[55%]" />
                   </div>
                   <button
-                    onClick={() => setShowNotaModal("Nota Pembelian Sembako (Toko Makmur Jaya)")}
+                    type="button"
+                    onClick={() =>
+                      setShowNotaModal(
+                        "Nota Pembelian Sembako (Toko Makmur Jaya)"
+                      )
+                    }
                     className="text-[11px] text-sky-600 hover:underline font-semibold"
                   >
                     Lihat nota 📄
                   </button>
                 </div>
 
-                {/* Item 2 */}
                 <div className="space-y-1">
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-[#12233F]">Peralatan & Etalase</span>
-                    <span className="font-bold text-[#013394]">Rp2.000.000 (28%)</span>
+                  <div className="flex justify-between items-baseline gap-2 flex-wrap">
+                    <span className="font-bold text-[#12233F]">
+                      Peralatan &amp; Etalase
+                    </span>
+                    <span className="font-bold text-[#013394]">
+                      Rp2.000.000 (28%)
+                    </span>
                   </div>
                   <div className="w-full bg-[#EAF3FC] h-1.5 rounded-full overflow-hidden">
                     <div className="bg-[#013394] h-full rounded-full w-[28%]" />
                   </div>
                   <button
-                    onClick={() => setShowNotaModal("Nota Pembelian Etalase Kaca Aluminium")}
+                    type="button"
+                    onClick={() =>
+                      setShowNotaModal("Nota Pembelian Etalase Kaca Aluminium")
+                    }
                     className="text-[11px] text-sky-600 hover:underline font-semibold"
                   >
                     Lihat nota 📄
                   </button>
                 </div>
 
-                {/* Item 3 */}
                 <div className="space-y-1">
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-[#12233F]">Sewa Tempat Darurat</span>
-                    <span className="font-bold text-[#013394]">Rp1.250.000 (17%)</span>
+                  <div className="flex justify-between items-baseline gap-2 flex-wrap">
+                    <span className="font-bold text-[#12233F]">
+                      Sewa Tempat Darurat
+                    </span>
+                    <span className="font-bold text-[#013394]">
+                      Rp1.250.000 (17%)
+                    </span>
                   </div>
                   <div className="w-full bg-[#EAF3FC] h-1.5 rounded-full overflow-hidden">
                     <div className="bg-[#013394] h-full rounded-full w-[17%]" />
                   </div>
                   <button
-                    onClick={() => setShowNotaModal("Kwitansi Sewa Kios Darurat")}
+                    type="button"
+                    onClick={() =>
+                      setShowNotaModal("Kwitansi Sewa Kios Darurat")
+                    }
                     className="text-[11px] text-sky-600 hover:underline font-semibold"
                   >
                     Lihat nota 📄
@@ -279,35 +398,40 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
         {activeTab === "galeri" && (
           <div className="space-y-4">
             <div className="bg-white p-4 rounded-2xl border border-[#D5E3F5] space-y-3 shadow-sm">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-[#3A4B66]">
                   Galeri Dampak
                 </h2>
-                <span className="text-[11px] text-slate-400">Ketuk foto untuk perbesar</span>
+                <span className="text-[11px] text-slate-400">
+                  Ketuk foto untuk perbesar
+                </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {galleryPhotos.map((p, idx) => (
-                  <div
-                    key={idx}
-                    onClick={() => setSelectedPhoto(p)}
-                    className="group relative rounded-xl overflow-hidden border border-[#D5E3F5] bg-slate-100 cursor-pointer aspect-square"
+                  <button
+                    key={`${p.src}-${idx}`}
+                    type="button"
+                    onClick={() => setSelectedPhotoIndex(idx)}
+                    className="group relative rounded-xl overflow-hidden border border-[#D5E3F5] bg-slate-100 cursor-pointer aspect-square text-left"
                   >
                     <Image
                       src={p.src}
                       alt={p.caption}
                       fill
+                      unoptimized={p.src.startsWith("data:")}
                       className="object-cover group-hover:scale-105 transition-transform"
                     />
-                    <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/60 text-white backdrop-blur-sm">
+                    <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/65 text-white backdrop-blur-sm max-w-[85%] truncate">
                       {p.tag}
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
 
               <p className="text-[11px] text-slate-400 leading-relaxed pt-1">
-                ⓘ Foto orang hanya tampil jika penerima manfaat sudah memberi persetujuan publikasi.
+                ⓘ Foto orang hanya tampil jika penerima manfaat sudah memberi
+                persetujuan publikasi.
               </p>
             </div>
           </div>
@@ -326,9 +450,15 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
                   <div key={idx} className="relative">
                     <div className="absolute -left-6 top-0.5 w-3 h-3 rounded-full bg-[#013394] ring-4 ring-blue-50" />
                     <div>
-                      <span className="text-[10px] font-bold text-slate-400">{item.date}</span>
-                      <h4 className="text-xs font-bold text-[#12233F]">{item.title}</h4>
-                      <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">{item.desc}</p>
+                      <span className="text-[10px] font-bold text-slate-400">
+                        {item.date}
+                      </span>
+                      <h4 className="text-xs font-bold text-[#12233F]">
+                        {item.title}
+                      </h4>
+                      <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
+                        {item.desc}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -338,25 +468,75 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
         )}
       </div>
 
-      {/* PHOTO LIGHTBOX (Screen 5) */}
-      {selectedPhoto && (
+      {/* PHOTO LIGHTBOX WITH PREV/NEXT */}
+      {activePhoto && selectedPhotoIndex !== null && (
         <div
-          onClick={() => setSelectedPhoto(null)}
+          onClick={() => setSelectedPhotoIndex(null)}
           className="fixed inset-0 z-50 bg-black/90 flex flex-col justify-between p-4 animate-in fade-in"
         >
-          <div className="flex justify-end pt-2">
-            <button className="text-white text-xl p-2 font-bold">✕</button>
+          <div className="flex items-center justify-between pt-1 text-white">
+            <span className="text-xs font-semibold">
+              {selectedPhotoIndex + 1} dari {galleryPhotos.length} ·{" "}
+              {activePhoto.tag}
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedPhotoIndex(null)}
+              className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-white font-bold"
+              aria-label="Tutup foto"
+            >
+              ✕
+            </button>
           </div>
-          <div className="relative w-full max-w-sm mx-auto h-80 rounded-2xl overflow-hidden">
-            <Image
-              src={selectedPhoto.src}
-              alt={selectedPhoto.caption}
-              fill
-              className="object-contain"
-            />
+
+          <div
+            className="relative flex items-center justify-center w-full max-w-lg mx-auto my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {galleryPhotos.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedPhotoIndex(
+                    (selectedPhotoIndex - 1 + galleryPhotos.length) %
+                      galleryPhotos.length
+                  )
+                }
+                className="absolute left-1 z-10 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center font-bold"
+                aria-label="Foto sebelumnya"
+              >
+                ‹
+              </button>
+            )}
+
+            <div className="relative w-full h-[55vh] rounded-2xl overflow-hidden">
+              <Image
+                src={activePhoto.src}
+                alt={activePhoto.caption}
+                fill
+                unoptimized={activePhoto.src.startsWith("data:")}
+                className="object-contain"
+              />
+            </div>
+
+            {galleryPhotos.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedPhotoIndex(
+                    (selectedPhotoIndex + 1) % galleryPhotos.length
+                  )
+                }
+                className="absolute right-1 z-10 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center font-bold"
+                aria-label="Foto berikutnya"
+              >
+                ›
+              </button>
+            )}
           </div>
-          <div className="text-center text-white text-xs max-w-sm mx-auto pb-8 px-4">
-            {selectedPhoto.caption}
+
+          <div className="text-center text-white text-xs max-w-md mx-auto pb-6 px-4">
+            {activePhoto.caption}
           </div>
         </div>
       )}
@@ -364,14 +544,17 @@ export default function ImpactTrackerView({ initialCampaignId }: { initialCampai
       {/* NOTA POPUP MODAL */}
       {showNotaModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-xs bg-white rounded-3xl p-5 space-y-3 text-center shadow-xl">
-            <h4 className="text-sm font-bold text-[#12233F]">{showNotaModal}</h4>
+          <div className="w-full max-w-xs bg-white rounded-3xl p-5 space-y-3 text-center shadow-xl max-h-[85dvh] overflow-y-auto">
+            <h4 className="text-sm font-bold text-[#12233F]">
+              {showNotaModal}
+            </h4>
             <div className="w-full h-44 bg-slate-100 rounded-xl flex items-center justify-center border border-dashed border-slate-300 text-xs text-slate-400">
               Dokumen Bukti Nota Terverifikasi
             </div>
             <button
+              type="button"
               onClick={() => setShowNotaModal(null)}
-              className="w-full py-2 bg-[#013394] text-white font-bold rounded-full text-xs shadow-md"
+              className="w-full py-2.5 bg-[#013394] text-white font-bold rounded-full text-xs shadow-md"
             >
               Tutup
             </button>

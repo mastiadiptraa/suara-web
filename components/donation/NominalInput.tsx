@@ -58,18 +58,18 @@ export default function NominalInput({ campaignId }: { campaignId: string }) {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-lg mx-auto min-h-dvh bg-[#F7FAFE] pb-24 text-[#12233F]">
       {/* App Bar */}
       <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center gap-2">
         <Link
           href={`/campaign/${campaign.id}`}
-          className="p-1 -ml-1 text-[#013394] hover:bg-[#EAF3FC] rounded-full"
+          className="p-1 -ml-1 text-[#013394] hover:bg-[#EAF3FC] rounded-full shrink-0"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
           </svg>
         </Link>
-        <h1 className="text-base font-bold text-[#12233F]">Nominal Donasi</h1>
+        <h1 className="text-base font-bold text-[#12233F] truncate">Nominal Donasi</h1>
       </div>
 
       <form onSubmit={handleSubmit} className="p-4 space-y-4">
@@ -83,10 +83,10 @@ export default function NominalInput({ campaignId }: { campaignId: string }) {
               className="object-cover"
             />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="text-[11px] text-slate-500 font-medium">Kamu akan membantu</div>
-            <div className="text-sm font-bold text-[#12233F]">{campaign.title}</div>
-            <div className="text-[11px] text-slate-500">{campaign.location}</div>
+            <div className="text-sm font-bold text-[#12233F] truncate">{campaign.title}</div>
+            <div className="text-[11px] text-slate-500 truncate">{campaign.location}</div>
           </div>
         </div>
 
@@ -105,10 +105,11 @@ export default function NominalInput({ campaignId }: { campaignId: string }) {
             <span className="text-lg font-bold text-[#12233F] mr-2">Rp</span>
             <input
               type="text"
+              inputMode="numeric"
               value={rawAmount === "" ? "" : rawAmount.toLocaleString("id-ID")}
               onChange={handleInputChange}
               placeholder="0"
-              className="w-full text-xl font-black text-[#12233F] bg-transparent focus:outline-none"
+              className="w-full min-w-0 text-xl font-black text-[#12233F] bg-transparent focus:outline-none"
             />
           </div>
 

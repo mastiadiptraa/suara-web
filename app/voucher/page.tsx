@@ -1,4 +1,5 @@
 import React from "react";
+import AppShell from "@/components/layout/AppShell";
 import VoucherView from "@/components/voucher/VoucherView";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function VoucherPage() {
-  return <VoucherView />;
+  return (
+    <AppShell>
+      <VoucherView />
+    </AppShell>
+  );
 }

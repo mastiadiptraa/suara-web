@@ -1,4 +1,5 @@
 import React from "react";
+import AppShell from "@/components/layout/AppShell";
 import CampaignList from "@/components/campaign/CampaignList";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function CampaignPage() {
-  return <CampaignList />;
+  return (
+    <AppShell>
+      <CampaignList />
+    </AppShell>
+  );
 }

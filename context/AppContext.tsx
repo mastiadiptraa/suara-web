@@ -1,6 +1,23 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import type { UploadedPhoto } from "@/shared/utils/imageUpload";
+import {
+  DEMO_DONOR_USER,
+  DEMO_RECIPIENT_USER,
+  SEED_CAMPAIGNS,
+  SEED_DONATIONS,
+  SEED_RECIPIENT_UPDATES,
+  SEED_VOUCHERS,
+  formatIndonesianDateNow,
+  formatShortDateNow,
+} from "@/db/seed-data";
 
 export interface Campaign {
   id: string;
@@ -47,6 +64,42 @@ export interface ImpactUpdate {
   description: string;
 }
 
+export type UpdateTypeOption =
+  | "Usaha mulai beroperasi"
+  | "Perkembangan usaha"
+  | "Usaha pulih";
+
+export type UpdateStatus =
+  | "Menunggu tinjauan"
+  | "Ditampilkan"
+  | "Perlu diperbaiki";
+
+export interface RecipientUpdate {
+  id: string;
+  campaignId: string;
+  updateType: UpdateTypeOption;
+  stage: string;
+  caption: string;
+  photoDate?: string;
+  photos: UploadedPhoto[];
+  hasPeopleConsent: boolean;
+  status: UpdateStatus;
+  reviewNote?: string;
+  createdAt: string;
+}
+
+export interface RecipientDraft {
+  id: string;
+  campaignId: string;
+  updateType: UpdateTypeOption;
+  stage: string;
+  caption: string;
+  photoDate: string;
+  photos: UploadedPhoto[];
+  hasPeopleConsent: boolean;
+  updatedAt: string;
+}
+
 export interface UserProfile {
   name: string;
   email: string;
@@ -60,13 +113,50 @@ interface AppContextType {
   campaigns: Campaign[];
   donations: DonationItem[];
   vouchers: Voucher[];
+  recipientUpdates: RecipientUpdate[];
+  recipientDrafts: RecipientDraft[];
+  dbConnected: boolean;
+  refreshBootstrap: () => Promise<void>;
   logoutDonatur: () => void;
-  loginDonatur: (profile?: { name?: string; email?: string }) => void;
+  loginDonatur: (profile?: {
+    name?: string;
+    email?: string;
+    role?: "donatur" | "penerima";
+    totalDonation?: number;
+    skipRemoteDemoLogin?: boolean;
+  }) => void;
   logoutPenerima: () => void;
   loginPenerima: () => void;
-  addDonation: (campaignId: string, amount: number, method: "QRIS" | "E-wallet" | "Virtual account") => DonationItem;
+  addDonation: (
+    campaignId: string,
+    amount: number,
+    method: "QRIS" | "E-wallet" | "Virtual account"
+  ) => DonationItem;
   acceptVoucher: (id: string) => void;
   rejectVoucher: (id: string) => void;
+  submitRecipientUpdate: (input: {
+    campaignId: string;
+    updateType: UpdateTypeOption;
+    stage: string;
+    caption: string;
+    photoDate?: string;
+    photos: UploadedPhoto[];
+    hasPeopleConsent: boolean;
+    draftId?: string;
+  }) => RecipientUpdate;
+  saveRecipientDraft: (input: {
+    id?: string;
+    campaignId: string;
+    updateType: UpdateTypeOption;
+    stage: string;
+    caption: string;
+    photoDate: string;
+    photos: UploadedPhoto[];
+    hasPeopleConsent: boolean;
+  }) => RecipientDraft;
+  sendRecipientDraft: (id: string) => void;
+  deleteRecipientDraft: (id: string) => void;
+  approveRecipientUpdate: (id: string) => void;
   getLevelInfo: (totalDonation: number) => {
     levelName: string;
     nextLevelName: string;
@@ -81,279 +171,560 @@ interface AppContextType {
   clearLoggedOutNotice: () => void;
 }
 
-const defaultCampaigns: Campaign[] = [
-  {
-    id: "bu-siti",
-    title: "Warung Sembako Bu Siti",
-    category: "Warung",
-    region: "Aceh",
-    location: "Aceh Tamiang, Aceh",
-    collectedAmount: 13450000,
-    targetAmount: 21100000,
-    daysLeft: 18,
-    image: "/images/campaign-bu-siti.png",
-    ownerName: "Bu Siti",
-    ownerRole: "Pemilik warung · penerima manfaat terverifikasi",
-    businessCondition:
-      "Warung rusak diterjang banjir bandang. Rak, stok, dan peralatan hilang sehingga usaha berhenti beroperasi.",
-    fundNeeds: "Stok sembako awal, rak baru, dan timbangan untuk membuka kembali warung.",
-  },
-  {
-    id: "pak-karto",
-    title: "Sawah Padi Pak Karto",
-    category: "Pertanian",
-    region: "Sumatera Barat",
-    location: "Agam, Sumatera Barat",
-    collectedAmount: 4900000,
-    targetAmount: 15800000,
-    daysLeft: 25,
-    image: "/images/pak-joko.svg",
-    ownerName: "Pak Karto",
-    ownerRole: "Petani padi · penerima manfaat terverifikasi",
-    businessCondition:
-      "Lahan sawah terendam lahar dingin dan saluran irigasi rusak total sehingga gagal panen.",
-    fundNeeds: "Perbaikan saluran irigasi pipa paralon, bibit padi unggul, dan pupuk organik darurat.",
-  },
-  {
-    id: "perahu-darma",
-    title: "Perahu Jaring Nelayan Darma",
-    category: "Perikanan",
-    region: "Sulawesi Tengah",
-    location: "Donggala, Sulawesi Tengah",
-    collectedAmount: 8750000,
-    targetAmount: 18000000,
-    daysLeft: 12,
-    image: "/images/campaign-pak-darma.png",
-    ownerName: "Pak Darma",
-    ownerRole: "Nelayan tangkap · penerima manfaat terverifikasi",
-    businessCondition:
-      "Perahu kayu hancur diterjang ombak pasang badai tropis, jaring ikan hanyut terbawa arus.",
-    fundNeeds: "Perbaikan lambung perahu dan pengadaan jaring tangkap baru untuk melaut kembali.",
-  },
-];
+const defaultCampaigns: Campaign[] = SEED_CAMPAIGNS;
 
-const defaultDonations: DonationItem[] = [
-  {
-    id: "SUARA-20261105-0048",
-    campaignId: "bu-siti",
-    campaignTitle: "Warung Sembako Bu Siti",
-    campaignImage: "/images/campaign-bu-siti.png",
-    amount: 50000,
-    method: "QRIS",
-    date: "5 Nov 2026, 19.42 WIB",
-    status: "Berhasil",
-  },
-  {
-    id: "SUARA-20261028-0021",
-    campaignId: "pak-karto",
-    campaignTitle: "Sawah Padi Pak Karto",
-    campaignImage: "/images/pak-joko.svg",
-    amount: 100000,
-    method: "QRIS",
-    date: "28 Okt 2026, 14.10 WIB",
-    status: "Berhasil",
-  },
-  {
-    id: "SUARA-20261020-0092",
-    campaignId: "perahu-darma",
-    campaignTitle: "Perahu Jaring Pak Darma",
-    campaignImage: "/images/campaign-pak-darma.png",
-    amount: 75000,
-    method: "Virtual account",
-    date: "20 Okt 2026, 09.15 WIB",
-    status: "Direfund",
-  },
-];
+const defaultDonations: DonationItem[] = SEED_DONATIONS.map((d) => {
+  const matched =
+    SEED_CAMPAIGNS.find((c) => c.id === d.campaignId) || SEED_CAMPAIGNS[0];
+  return {
+    id: d.id,
+    campaignId: d.campaignId,
+    campaignTitle: matched.title,
+    campaignImage: matched.image,
+    amount: d.amount,
+    method: d.method,
+    date: d.displayDate,
+    status: d.status,
+  };
+});
 
-const defaultVouchers: Voucher[] = [
-  {
-    id: "v-1",
-    title: "Voucher potongan makan dan minum",
-    partnerName: "Nama Mitra A",
-    validUntil: "31 Des 2026",
-    status: "Ditawarkan",
-    code: "CM-48201",
-    terms:
-      "Tunjukkan kode ini kepada kasir mitra. Satu kode untuk satu kali pakai. Tidak dapat diuangkan. Syarat lengkap mengikuti ketentuan mitra.",
-  },
-  {
-    id: "v-2",
-    title: "Voucher makan siang",
-    partnerName: "Nama Mitra B",
-    validUntil: "2 Nov 2026",
-    status: "Dipakai",
-    code: "MB-99302",
-    terms: "Berlaku untuk paket menu hemat di semua cabang mitra B.",
-  },
-  {
-    id: "v-3",
-    title: "Voucher tiket kereta api",
-    partnerName: "Nama Mitra C",
-    validUntil: "30 Sep 2026",
-    status: "Kedaluwarsa",
-    code: "KA-10023",
-    terms: "Potongan harga tiket keberangkatan kelas bisnis dan eksekutif.",
-  },
-];
+const defaultVouchers: Voucher[] = SEED_VOUCHERS;
+
+const defaultRecipientUpdates: RecipientUpdate[] = SEED_RECIPIENT_UPDATES.map(
+  (u) => ({
+    id: u.id,
+    campaignId: u.campaignId,
+    updateType: u.updateType,
+    stage: u.stage,
+    caption: u.caption,
+    photoDate: u.photoDate,
+    photos: u.photos,
+    hasPeopleConsent: u.hasPeopleConsent,
+    status: u.status,
+    createdAt: u.displayDate,
+  })
+);
+
+const defaultRecipientDrafts: RecipientDraft[] = [];
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+function safeSetStorage(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or SSR errors gracefully
+  }
+}
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserProfile>({
-    name: "Sari Wulandari",
-    email: "sari.wulandari@email.com",
-    role: "donatur",
-    totalDonation: 218000, // Kind Voice (Rp100.001 - Rp350.000)
+    name: DEMO_DONOR_USER.name,
+    email: DEMO_DONOR_USER.email,
+    role: DEMO_DONOR_USER.role,
+    totalDonation: DEMO_DONOR_USER.totalDonation,
     isLoggedIn: false,
   });
 
+  const [dbConnected, setDbConnected] = useState(false);
   const [campaigns, setCampaigns] = useState<Campaign[]>(defaultCampaigns);
   const [donations, setDonations] = useState<DonationItem[]>(defaultDonations);
   const [vouchers, setVouchers] = useState<Voucher[]>(defaultVouchers);
-  const [penerimaDraftsCount, setPenerimaDraftsCount] = useState<number>(2);
+  const [recipientUpdates, setRecipientUpdates] = useState<RecipientUpdate[]>(
+    defaultRecipientUpdates
+  );
+  const [recipientDrafts, setRecipientDrafts] = useState<RecipientDraft[]>(
+    defaultRecipientDrafts
+  );
+  const [legacyDraftsCount, setLegacyDraftsCount] = useState<number>(0);
   const [loggedOutNotice, setLoggedOutNotice] = useState<string | null>(null);
 
-  // Safely hydrate from localStorage on the client after mount without blocking SSR prerendering
-  useEffect(() => {
-    const syncFromStorage = () => {
-      try {
-        const savedUser = localStorage.getItem("suara_user");
-        if (savedUser) setUser(JSON.parse(savedUser));
-        const savedCampaigns = localStorage.getItem("suara_campaigns");
-        if (savedCampaigns) {
-          const parsedCampaigns: Campaign[] = JSON.parse(savedCampaigns);
-          const syncedCampaigns = parsedCampaigns.map((item) => {
-            const matchedDefault = defaultCampaigns.find((def) => def.id === item.id);
-            return matchedDefault ? { ...item, image: matchedDefault.image } : item;
-          });
-          setCampaigns(syncedCampaigns);
-          localStorage.setItem("suara_campaigns", JSON.stringify(syncedCampaigns));
-        }
-        const savedDonations = localStorage.getItem("suara_donations");
-        if (savedDonations) setDonations(JSON.parse(savedDonations));
-      } catch {}
-    };
+  const hydrateFromLocalStorage = useCallback(() => {
+    try {
+      const savedUser = localStorage.getItem("suara_user");
+      if (savedUser) setUser(JSON.parse(savedUser) as UserProfile);
 
-    const timer = setTimeout(syncFromStorage, 0);
-    return () => clearTimeout(timer);
+      const savedCampaigns = localStorage.getItem("suara_campaigns");
+      if (savedCampaigns) {
+        const parsedCampaigns = JSON.parse(savedCampaigns) as Campaign[];
+        const syncedCampaigns = parsedCampaigns.map((item) => {
+          const matchedDefault = defaultCampaigns.find(
+            (def) => def.id === item.id
+          );
+          return matchedDefault
+            ? { ...item, image: matchedDefault.image }
+            : item;
+        });
+        setCampaigns(syncedCampaigns);
+        safeSetStorage("suara_campaigns", syncedCampaigns);
+      }
+
+      const savedDonations = localStorage.getItem("suara_donations");
+      if (savedDonations) {
+        setDonations(JSON.parse(savedDonations) as DonationItem[]);
+      }
+
+      const savedVouchers = localStorage.getItem("suara_vouchers");
+      if (savedVouchers) setVouchers(JSON.parse(savedVouchers) as Voucher[]);
+
+      const savedUpdates = localStorage.getItem("suara_recipient_updates");
+      if (savedUpdates) {
+        setRecipientUpdates(JSON.parse(savedUpdates) as RecipientUpdate[]);
+      }
+
+      const savedDrafts = localStorage.getItem("suara_recipient_drafts");
+      if (savedDrafts) {
+        setRecipientDrafts(JSON.parse(savedDrafts) as RecipientDraft[]);
+      }
+    } catch {
+      // Ignore corrupt localStorage entries
+    }
   }, []);
 
-  const logoutDonatur = () => {
-    const updatedUser = { ...user, isLoggedIn: false };
-    setUser(updatedUser);
+  const refreshBootstrap = useCallback(async () => {
+    try {
+      const res = await fetch("/api/bootstrap", { cache: "no-store" });
+      if (!res.ok) {
+        hydrateFromLocalStorage();
+        return;
+      }
+      const data = (await res.json()) as {
+        dbConnected?: boolean;
+        user?: UserProfile;
+        campaigns?: Campaign[];
+        donations?: DonationItem[];
+        vouchers?: Voucher[];
+        recipientUpdates?: RecipientUpdate[];
+        recipientDrafts?: RecipientDraft[];
+      };
+
+      const isDb = Boolean(data.dbConnected);
+      setDbConnected(isDb);
+
+      if (isDb) {
+        if (data.user) {
+          setUser(data.user);
+          safeSetStorage("suara_user", data.user);
+        }
+        if (data.campaigns) {
+          setCampaigns(data.campaigns);
+          safeSetStorage("suara_campaigns", data.campaigns);
+        }
+        if (data.donations) {
+          setDonations(data.donations);
+          safeSetStorage("suara_donations", data.donations);
+        }
+        if (data.vouchers) {
+          setVouchers(data.vouchers);
+          safeSetStorage("suara_vouchers", data.vouchers);
+        }
+        if (data.recipientUpdates) {
+          setRecipientUpdates(data.recipientUpdates);
+          safeSetStorage("suara_recipient_updates", data.recipientUpdates);
+        }
+        if (data.recipientDrafts) {
+          setRecipientDrafts(data.recipientDrafts);
+          safeSetStorage("suara_recipient_drafts", data.recipientDrafts);
+        }
+      } else {
+        hydrateFromLocalStorage();
+        if (data.user?.isLoggedIn) {
+          setUser(data.user);
+          safeSetStorage("suara_user", data.user);
+        }
+      }
+    } catch {
+      hydrateFromLocalStorage();
+    }
+  }, [hydrateFromLocalStorage]);
+
+  // Hydrate from server API (or localStorage fallback) after client mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void refreshBootstrap();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [refreshBootstrap]);
+
+  const logoutDonatur = useCallback(() => {
+    setUser((prev) => {
+      const updatedUser = { ...prev, isLoggedIn: false };
+      safeSetStorage("suara_user", updatedUser);
+      return updatedUser;
+    });
     setLoggedOutNotice("Kamu sudah keluar dari akun.");
-    try {
-      localStorage.setItem("suara_user", JSON.stringify(updatedUser));
-    } catch {}
-  };
+    void fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  }, []);
 
-  const loginDonatur = (profile?: { name?: string; email?: string }) => {
-    const updatedUser: UserProfile = {
-      ...user,
-      name: profile?.name || user.name,
-      email: profile?.email || user.email,
-      isLoggedIn: true,
-      role: "donatur",
-    };
-    setUser(updatedUser);
-    setLoggedOutNotice(null);
-    try {
-      localStorage.setItem("suara_user", JSON.stringify(updatedUser));
-    } catch {}
-  };
+  const loginDonatur = useCallback(
+    (profile?: {
+      name?: string;
+      email?: string;
+      role?: "donatur" | "penerima";
+      totalDonation?: number;
+      skipRemoteDemoLogin?: boolean;
+    }) => {
+      setUser((prev) => {
+        const updatedUser: UserProfile = {
+          ...prev,
+          name: profile?.name || prev.name,
+          email: profile?.email || prev.email,
+          totalDonation:
+            profile?.totalDonation !== undefined
+              ? profile.totalDonation
+              : prev.totalDonation,
+          isLoggedIn: true,
+          role: profile?.role || "donatur",
+        };
+        safeSetStorage("suara_user", updatedUser);
+        return updatedUser;
+      });
+      setLoggedOutNotice(null);
 
-  const logoutPenerima = () => {
-    const updatedUser = { ...user, isLoggedIn: false };
-    setUser(updatedUser);
+      if (!profile?.skipRemoteDemoLogin && !profile?.email) {
+        void fetch("/api/auth/demo-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role: "donatur" }),
+        })
+          .then(() => refreshBootstrap())
+          .catch(() => {});
+      }
+    },
+    [refreshBootstrap]
+  );
+
+  const logoutPenerima = useCallback(() => {
+    setUser((prev) => {
+      const updatedUser = { ...prev, isLoggedIn: false };
+      safeSetStorage("suara_user", updatedUser);
+      return updatedUser;
+    });
     setLoggedOutNotice("Anda sudah keluar dari akun penerima manfaat.");
-    try {
-      localStorage.setItem("suara_user", JSON.stringify(updatedUser));
-    } catch {}
-  };
+    void fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  }, []);
 
-  const loginPenerima = () => {
-    const updatedUser = {
-      name: "Siti Rahayu",
-      email: "siti.rahayu@sembako.id",
-      role: "penerima" as const,
+  const loginPenerima = useCallback(() => {
+    const updatedUser: UserProfile = {
+      name: DEMO_RECIPIENT_USER.name,
+      email: DEMO_RECIPIENT_USER.email,
+      role: "penerima",
       totalDonation: 0,
       isLoggedIn: true,
     };
     setUser(updatedUser);
     setLoggedOutNotice(null);
-    try {
-      localStorage.setItem("suara_user", JSON.stringify(updatedUser));
-    } catch {}
-  };
+    safeSetStorage("suara_user", updatedUser);
+    void fetch("/api/auth/demo-login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "penerima" }),
+    }).catch(() => {});
+  }, []);
 
-  const clearLoggedOutNotice = () => setLoggedOutNotice(null);
+  const clearLoggedOutNotice = useCallback(() => setLoggedOutNotice(null), []);
 
-  const addDonation = (
-    campaignId: string,
-    amount: number,
-    method: "QRIS" | "E-wallet" | "Virtual account"
-  ) => {
-    const matched = campaigns.find((c) => c.id === campaignId) || campaigns[0];
-    const newTxId = `SUARA-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.floor(
-      1000 + Math.random() * 9000
-    )}`;
-    const now = new Date();
-    const dateFormatted = `${now.getDate()} ${
-      ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"][
-        now.getMonth()
-      ]
-    } ${now.getFullYear()}, ${String(now.getHours()).padStart(2, "0")}.${String(
-      now.getMinutes()
-    ).padStart(2, "0")} WIB`;
+  const addDonation = useCallback(
+    (
+      campaignId: string,
+      amount: number,
+      method: "QRIS" | "E-wallet" | "Virtual account"
+    ) => {
+      const matched =
+        campaigns.find((c) => c.id === campaignId) || campaigns[0];
+      const tempTxId = `SUARA-${new Date()
+        .toISOString()
+        .slice(0, 10)
+        .replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    const newDonation: DonationItem = {
-      id: newTxId,
-      campaignId: matched.id,
-      campaignTitle: matched.title,
-      campaignImage: matched.image,
-      amount,
-      method,
-      date: dateFormatted,
-      status: "Berhasil",
-    };
+      const optimisticDonation: DonationItem = {
+        id: tempTxId,
+        campaignId: matched.id,
+        campaignTitle: matched.title,
+        campaignImage: matched.image,
+        amount,
+        method,
+        date: formatIndonesianDateNow(),
+        status: "Berhasil",
+      };
 
-    const nextDonations = [newDonation, ...donations];
-    setDonations(nextDonations);
+      setDonations((prev) => {
+        const next = [optimisticDonation, ...prev];
+        safeSetStorage("suara_donations", next);
+        return next;
+      });
 
-    // Update campaign progress
-    const nextCampaigns = campaigns.map((c) => {
-      if (c.id === matched.id) {
-        return { ...c, collectedAmount: c.collectedAmount + amount };
-      }
-      return c;
+      setCampaigns((prev) => {
+        const next = prev.map((c) =>
+          c.id === matched.id
+            ? { ...c, collectedAmount: c.collectedAmount + amount }
+            : c
+        );
+        safeSetStorage("suara_campaigns", next);
+        return next;
+      });
+
+      setUser((prev) => {
+        const nextUser = {
+          ...prev,
+          totalDonation: prev.totalDonation + amount,
+        };
+        safeSetStorage("suara_user", nextUser);
+        return nextUser;
+      });
+
+      void fetch("/api/donations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          campaignId: matched.id,
+          amount,
+          method,
+        }),
+      })
+        .then(async (res) => {
+          if (!res.ok) return;
+          const data = (await res.json()) as {
+            dbConnected?: boolean;
+            donation?: DonationItem;
+          };
+          if (data.dbConnected && data.donation) {
+            const persisted = data.donation;
+            setDonations((prev) => {
+              const next = prev.map((d) =>
+                d.id === tempTxId ? persisted : d
+              );
+              safeSetStorage("suara_donations", next);
+              return next;
+            });
+          }
+        })
+        .catch(() => {});
+
+      return optimisticDonation;
+    },
+    [campaigns]
+  );
+
+  const acceptVoucher = useCallback((id: string) => {
+    setVouchers((prev) => {
+      const next = prev.map((v) =>
+        v.id === id ? { ...v, status: "Tersedia" as const } : v
+      );
+      safeSetStorage("suara_vouchers", next);
+      return next;
     });
-    setCampaigns(nextCampaigns);
 
-    // Update user total donation
-    const nextTotal = user.totalDonation + amount;
-    const nextUser = { ...user, totalDonation: nextTotal };
-    setUser(nextUser);
+    void fetch(`/api/vouchers/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "accept" }),
+    }).catch(() => {});
+  }, []);
 
-    try {
-      localStorage.setItem("suara_donations", JSON.stringify(nextDonations));
-      localStorage.setItem("suara_campaigns", JSON.stringify(nextCampaigns));
-      localStorage.setItem("suara_user", JSON.stringify(nextUser));
-    } catch {}
+  const rejectVoucher = useCallback((id: string) => {
+    setVouchers((prev) => {
+      const next = prev.filter((v) => v.id !== id);
+      safeSetStorage("suara_vouchers", next);
+      return next;
+    });
 
-    return newDonation;
-  };
+    void fetch(`/api/vouchers/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "reject" }),
+    }).catch(() => {});
+  }, []);
 
-  const acceptVoucher = (id: string) => {
-    setVouchers((prev) =>
-      prev.map((v) => (v.id === id ? { ...v, status: "Tersedia" as const } : v))
-    );
-  };
+  const submitRecipientUpdate = useCallback(
+    (input: {
+      campaignId: string;
+      updateType: UpdateTypeOption;
+      stage: string;
+      caption: string;
+      photoDate?: string;
+      photos: UploadedPhoto[];
+      hasPeopleConsent: boolean;
+      draftId?: string;
+    }): RecipientUpdate => {
+      const tempId = `upd-${Date.now()}`;
+      const newUpdate: RecipientUpdate = {
+        id: tempId,
+        campaignId: input.campaignId,
+        updateType: input.updateType,
+        stage: input.stage,
+        caption: input.caption.trim(),
+        photoDate: input.photoDate || undefined,
+        photos: input.photos,
+        hasPeopleConsent: input.hasPeopleConsent,
+        status: "Menunggu tinjauan",
+        createdAt: formatShortDateNow(),
+      };
 
-  const rejectVoucher = (id: string) => {
-    setVouchers((prev) => prev.filter((v) => v.id !== id));
-  };
+      setRecipientUpdates((prev) => {
+        const next = [newUpdate, ...prev];
+        safeSetStorage("suara_recipient_updates", next);
+        return next;
+      });
 
-  const getLevelInfo = (totalDonation: number) => {
+      if (input.draftId) {
+        setRecipientDrafts((prev) => {
+          const next = prev.filter((d) => d.id !== input.draftId);
+          safeSetStorage("suara_recipient_drafts", next);
+          return next;
+        });
+      }
+
+      void fetch("/api/recipient-updates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          campaignId: input.campaignId,
+          updateType: input.updateType,
+          stage: input.stage,
+          caption: input.caption.trim(),
+          photoDate: input.photoDate || undefined,
+          photos: input.photos,
+          hasPeopleConsent: input.hasPeopleConsent,
+          draftId: input.draftId,
+        }),
+      })
+        .then(async (res) => {
+          if (!res.ok) return;
+          const data = (await res.json()) as {
+            dbConnected?: boolean;
+            update?: RecipientUpdate;
+          };
+          if (data.dbConnected && data.update) {
+            const persisted = data.update;
+            setRecipientUpdates((prev) => {
+              const next = prev.map((u) => (u.id === tempId ? persisted : u));
+              safeSetStorage("suara_recipient_updates", next);
+              return next;
+            });
+          }
+        })
+        .catch(() => {});
+
+      return newUpdate;
+    },
+    []
+  );
+
+  const saveRecipientDraft = useCallback(
+    (input: {
+      id?: string;
+      campaignId: string;
+      updateType: UpdateTypeOption;
+      stage: string;
+      caption: string;
+      photoDate: string;
+      photos: UploadedPhoto[];
+      hasPeopleConsent: boolean;
+    }): RecipientDraft => {
+      const tempId = input.id || `draft-${Date.now()}`;
+      const draft: RecipientDraft = {
+        id: tempId,
+        campaignId: input.campaignId,
+        updateType: input.updateType,
+        stage: input.stage,
+        caption: input.caption,
+        photoDate: input.photoDate,
+        photos: input.photos,
+        hasPeopleConsent: input.hasPeopleConsent,
+        updatedAt: formatIndonesianDateNow(),
+      };
+
+      setRecipientDrafts((prev) => {
+        const exists = prev.some((d) => d.id === draft.id);
+        const next = exists
+          ? prev.map((d) => (d.id === draft.id ? draft : d))
+          : [draft, ...prev];
+        safeSetStorage("suara_recipient_drafts", next);
+        return next;
+      });
+
+      void fetch("/api/recipient-drafts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: input.id,
+          campaignId: input.campaignId,
+          updateType: input.updateType,
+          stage: input.stage,
+          caption: input.caption,
+          photoDate: input.photoDate,
+          photos: input.photos,
+          hasPeopleConsent: input.hasPeopleConsent,
+        }),
+      })
+        .then(async (res) => {
+          if (!res.ok) return;
+          const data = (await res.json()) as {
+            dbConnected?: boolean;
+            draft?: RecipientDraft;
+          };
+          if (data.dbConnected && data.draft) {
+            const persisted = data.draft;
+            setRecipientDrafts((prev) => {
+              const next = prev.map((d) => (d.id === tempId ? persisted : d));
+              safeSetStorage("suara_recipient_drafts", next);
+              return next;
+            });
+          }
+        })
+        .catch(() => {});
+
+      return draft;
+    },
+    []
+  );
+
+  const deleteRecipientDraft = useCallback((id: string) => {
+    setRecipientDrafts((prev) => {
+      const next = prev.filter((d) => d.id !== id);
+      safeSetStorage("suara_recipient_drafts", next);
+      return next;
+    });
+
+    void fetch(`/api/recipient-drafts/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }).catch(() => {});
+  }, []);
+
+  const sendRecipientDraft = useCallback(
+    (id: string) => {
+      const found = recipientDrafts.find((d) => d.id === id);
+      if (!found) return;
+      submitRecipientUpdate({
+        campaignId: found.campaignId,
+        updateType: found.updateType,
+        stage: found.stage,
+        caption: found.caption || "Update perkembangan usaha",
+        photoDate: found.photoDate,
+        photos: found.photos,
+        hasPeopleConsent: found.hasPeopleConsent,
+        draftId: found.id,
+      });
+    },
+    [recipientDrafts, submitRecipientUpdate]
+  );
+
+  const approveRecipientUpdate = useCallback((id: string) => {
+    setRecipientUpdates((prev) => {
+      const next = prev.map((u) =>
+        u.id === id ? { ...u, status: "Ditampilkan" as const } : u
+      );
+      safeSetStorage("suara_recipient_updates", next);
+      return next;
+    });
+
+    void fetch(`/api/recipient-updates/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+    }).catch(() => {});
+  }, []);
+
+  const getLevelInfo = useCallback((totalDonation: number) => {
     if (totalDonation >= 10000000) {
       return {
         levelName: "SUARA Legend",
@@ -422,7 +793,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       hasCrown: false,
       badgeColor: "bg-slate-200 text-slate-700",
     };
-  };
+  }, []);
+
+  const totalDraftPhotos = recipientDrafts.reduce(
+    (sum, d) => sum + Math.max(1, d.photos.length),
+    0
+  );
+  const penerimaDraftsCount = Math.max(legacyDraftsCount, totalDraftPhotos);
 
   return (
     <AppContext.Provider
@@ -431,6 +808,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         campaigns,
         donations,
         vouchers,
+        recipientUpdates,
+        recipientDrafts,
+        dbConnected,
+        refreshBootstrap,
         logoutDonatur,
         loginDonatur,
         logoutPenerima,
@@ -438,9 +819,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         addDonation,
         acceptVoucher,
         rejectVoucher,
+        submitRecipientUpdate,
+        saveRecipientDraft,
+        sendRecipientDraft,
+        deleteRecipientDraft,
+        approveRecipientUpdate,
         getLevelInfo,
         penerimaDraftsCount,
-        setPenerimaDraftsCount,
+        setPenerimaDraftsCount: setLegacyDraftsCount,
         loggedOutNotice,
         clearLoggedOutNotice,
       }}

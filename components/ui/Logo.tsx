@@ -32,7 +32,7 @@ export default function Logo({
     >
       <div className={`relative flex items-center ${isWhite ? "brightness-0 invert" : ""}`}>
         <Image
-          src="/images/logo.png"
+          src="/images/LOGO.png"
           alt="Logo SUARA"
           width={withTagline ? 180 : 130}
           height={withTagline ? 60 : 45}

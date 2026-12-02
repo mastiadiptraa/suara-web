@@ -23,12 +23,16 @@ export default function LoginPromptSheet({
 
   return (
     <div
+      onClick={onClose}
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#0A1730]/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="login-prompt-title"
     >
-      <div className="w-full rounded-t-[26px] border border-[#D5E3F5] bg-white p-6 shadow-suara sm:max-w-md sm:rounded-[26px] sm:p-7">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-h-[85dvh] overflow-y-auto rounded-t-[26px] border border-[#D5E3F5] bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-suara sm:max-w-md sm:rounded-[26px] sm:p-7"
+      >
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#D5E3F5] sm:hidden" />
 
         <h3

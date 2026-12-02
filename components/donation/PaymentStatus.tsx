@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -24,16 +24,19 @@ export default function PaymentStatus({
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [timerSeconds] = useState(2478); // 41:18
   const [createdTxId, setCreatedTxId] = useState<string>("");
+  const hasRecordedRef = useRef(false);
 
   useEffect(() => {
-    // Simulate payment check transition
+    // Simulate payment check transition safely once per payment flow
     if (status === "memeriksa") {
       const t = setTimeout(() => {
-        // Automatically succeed for the demo flow, while providing controls to test other states
-        const tx = addDonation(campaign.id, amount, method);
-        setCreatedTxId(tx.id);
+        if (!hasRecordedRef.current) {
+          hasRecordedRef.current = true;
+          const tx = addDonation(campaign.id, amount, method);
+          setCreatedTxId(tx.id);
+        }
         setStatus("berhasil");
-      }, 1800);
+      }, 1500);
       return () => clearTimeout(t);
     }
   }, [status, campaign.id, amount, method, addDonation]);
@@ -45,30 +48,30 @@ export default function PaymentStatus({
   };
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-lg mx-auto min-h-dvh bg-[#F7FAFE] pb-24 text-[#12233F]">
       {/* App Bar */}
       <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center gap-2">
         <Link
           href={`/pembayaran/${campaign.id}?amount=${amount}`}
-          className="p-1 -ml-1 text-[#013394] hover:bg-[#EAF3FC] rounded-full"
+          className="p-1 -ml-1 text-[#013394] hover:bg-[#EAF3FC] rounded-full shrink-0"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
           </svg>
         </Link>
-        <h1 className="text-base font-bold text-[#12233F]">Status Pembayaran</h1>
+        <h1 className="text-base font-bold text-[#12233F] truncate">Status Pembayaran</h1>
       </div>
 
       <div className="p-4 space-y-6">
-        {/* Testing Switcher (helps user test all 5 wireframe states easily) */}
-        <div className="p-2 bg-white rounded-xl border border-slate-200 flex items-center justify-between text-[11px]">
-          <span className="font-semibold text-slate-500">Demo State:</span>
-          <div className="flex gap-1 overflow-x-auto">
+        {/* Testing Switcher (wraps cleanly on narrow mobile) */}
+        <div className="p-2.5 bg-white rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+          <span className="font-semibold text-slate-500 shrink-0">Demo State:</span>
+          <div className="flex flex-wrap gap-1">
             {(["memeriksa", "menunggu", "berhasil", "gagal", "kedaluwarsa"] as StatusType[]).map((st) => (
               <button
                 key={st}
                 onClick={() => setStatus(st)}
-                className={`px-2 py-0.5 rounded capitalize ${
+                className={`px-2 py-1 rounded-md capitalize ${
                   status === st ? "bg-[#013394] text-white font-bold" : "bg-slate-100 text-slate-600"
                 }`}
               >
@@ -95,17 +98,17 @@ export default function PaymentStatus({
             </div>
 
             {/* Campaign mini card */}
-            <div className="w-full bg-white p-3 rounded-2xl border border-[#D5E3F5] flex items-center justify-between text-left mt-4">
-              <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-slate-100">
+            <div className="w-full bg-white p-3 rounded-2xl border border-[#D5E3F5] flex items-center justify-between gap-3 text-left mt-4">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-slate-100 shrink-0">
                   <Image src={campaign.image} alt={campaign.title} fill className="object-cover" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] text-slate-400">Donasi untuk</div>
-                  <div className="text-xs font-bold text-[#12233F]">{campaign.title}</div>
+                  <div className="text-xs font-bold text-[#12233F] truncate">{campaign.title}</div>
                 </div>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <div className="text-[11px] text-slate-400">Nominal</div>
                 <div className="text-xs font-bold text-[#013394]">Rp{amount.toLocaleString("id-ID")}</div>
               </div>
@@ -166,17 +169,17 @@ export default function PaymentStatus({
             </div>
 
             {/* Campaign card */}
-            <div className="w-full bg-white p-3.5 rounded-2xl border border-[#D5E3F5] flex items-center justify-between text-left shadow-sm">
-              <div className="flex items-center gap-3">
-                <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-slate-100">
+            <div className="w-full bg-white p-3.5 rounded-2xl border border-[#D5E3F5] flex items-center justify-between gap-3 text-left shadow-sm">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-slate-100 shrink-0">
                   <Image src={campaign.image} alt={campaign.title} fill className="object-cover" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] text-slate-400">Donasi untuk</div>
-                  <div className="text-xs font-bold text-[#12233F]">{campaign.title}</div>
+                  <div className="text-xs font-bold text-[#12233F] truncate">{campaign.title}</div>
                 </div>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <div className="text-[11px] text-slate-400">Nominal</div>
                 <div className="text-xs font-bold text-[#013394]">Rp{amount.toLocaleString("id-ID")}</div>
               </div>

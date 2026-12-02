@@ -1,4 +1,5 @@
 import React from "react";
+import AppShell from "@/components/layout/AppShell";
 import PenerimaDashboard from "@/components/penerima/PenerimaDashboard";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function PenerimaPage() {
-  return <PenerimaDashboard />;
+  return (
+    <AppShell>
+      <PenerimaDashboard initialView="dashboard" />
+    </AppShell>
+  );
 }

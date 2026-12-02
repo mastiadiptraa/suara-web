@@ -41,7 +41,7 @@ export default function DonationConfirmation({
   const progress = Math.min(100, Math.round((campaign.collectedAmount / campaign.targetAmount) * 100));
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-lg mx-auto min-h-dvh bg-[#F7FAFE] pb-24 text-[#12233F]">
       {/* App Bar */}
       <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
         <h1 className="text-base font-bold text-[#12233F]">
@@ -103,13 +103,13 @@ export default function DonationConfirmation({
 
             {/* Receipt Summary Card */}
             <div className="bg-white p-4 rounded-2xl border border-[#D5E3F5] space-y-3 shadow-sm text-xs">
-              <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                <span className="text-slate-400">ID transaksi</span>
-                <span className="font-mono font-bold text-[#12233F]">{donation.id}</span>
+              <div className="flex justify-between items-center gap-3 py-1 border-b border-slate-100">
+                <span className="text-slate-400 shrink-0">ID transaksi</span>
+                <span className="font-mono font-bold text-[#12233F] text-right break-all">{donation.id}</span>
               </div>
-              <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                <span className="text-slate-400">Campaign</span>
-                <span className="font-bold text-[#12233F] text-right max-w-[200px] truncate">
+              <div className="flex justify-between items-center gap-3 py-1 border-b border-slate-100">
+                <span className="text-slate-400 shrink-0">Campaign</span>
+                <span className="font-bold text-[#12233F] text-right min-w-0 truncate">
                   {donation.campaignTitle}
                 </span>
               </div>
@@ -243,13 +243,13 @@ export default function DonationConfirmation({
               </div>
 
               <div className="space-y-2.5">
-                <div className="flex justify-between">
-                  <span className="text-slate-400">ID transaksi</span>
-                  <span className="font-mono font-bold text-[#12233F]">{donation.id}</span>
+                <div className="flex justify-between gap-3">
+                  <span className="text-slate-400 shrink-0">ID transaksi</span>
+                  <span className="font-mono font-bold text-[#12233F] text-right break-all">{donation.id}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Campaign</span>
-                  <span className="font-bold text-[#12233F] text-right">{donation.campaignTitle}</span>
+                <div className="flex justify-between gap-3">
+                  <span className="text-slate-400 shrink-0">Campaign</span>
+                  <span className="font-bold text-[#12233F] text-right min-w-0 truncate">{donation.campaignTitle}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Nominal</span>

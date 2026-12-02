@@ -4,11 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import OtpInput from "./OtpInput";
+import { useApp } from "@/context/AppContext";
 
 type PenerimaRegisterStep = "form" | "otp" | "success" | "already_registered";
 
 export default function RegisterPenerima() {
   const router = useRouter();
+  const { loginDonatur, refreshBootstrap } = useApp();
 
   const [step, setStep] = useState<PenerimaRegisterStep>("form");
   const [name, setName] = useState("");
@@ -70,39 +72,96 @@ export default function RegisterPenerima() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      // Demo: phone containing '7890' triggers already registered
-      if (phone.endsWith("7890") || phone.toLowerCase().includes("terdaftar")) {
+    try {
+      const res = await fetch("/api/auth/request-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: phone.trim(),
+          purpose: "register_penerima",
+          name: name.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        code?: string;
+        error?: string;
+      };
+
+      if (res.status === 409 || data.code === "ALREADY_REGISTERED") {
         setStep("already_registered");
+      } else if (!res.ok) {
+        setErrors({
+          phone: data.error || "Gagal memproses pendaftaran.",
+        });
       } else {
         setStep("otp");
         setTimer(45);
         setOtp(["", "", "", "", "", ""]);
         setErrors({});
       }
-    }, 400);
+    } catch {
+      setErrors({ phone: "Koneksi bermasalah. Coba lagi." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleVerifyOtp = () => {
+  const handleVerifyOtp = async () => {
     const fullOtp = otp.join("");
     if (fullOtp.length < 6) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      if (fullOtp === "482917" || fullOtp === "000000") {
-        setErrors({ otp: "Kode OTP salah atau sudah kedaluwarsa." });
+    try {
+      const res = await fetch("/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: phone.trim(),
+          code: fullOtp,
+          purpose: "register_penerima",
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim() || undefined,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        user?: {
+          name: string;
+          email: string;
+          role: "donatur" | "penerima";
+          totalDonation: number;
+        };
+      };
+
+      if (!res.ok || !data.user) {
+        setErrors({
+          otp: data.error || "Kode OTP salah atau sudah kedaluwarsa.",
+        });
       } else {
         setErrors({});
+        loginDonatur({
+          name: data.user.name,
+          email: data.user.email,
+          role: "penerima",
+          totalDonation: data.user.totalDonation,
+          skipRemoteDemoLogin: true,
+        });
+        await refreshBootstrap();
         setStep("success");
       }
-    }, 400);
+    } catch {
+      setErrors({ otp: "Gagal memverifikasi OTP. Periksa koneksi Anda." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResendOtp = () => {
@@ -112,8 +171,8 @@ export default function RegisterPenerima() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAFE] flex flex-col justify-between py-6 px-4 sm:px-6">
-      <div className="w-full max-w-md mx-auto bg-white border border-[#D5E3F5] rounded-[28px] shadow-suara-card p-6 sm:p-8 my-auto">
+    <div className="min-h-dvh bg-[#F7FAFE] flex flex-col justify-center py-4 sm:py-6 px-3 sm:px-6">
+      <div className="w-full max-w-md mx-auto bg-white border border-[#D5E3F5] rounded-[24px] sm:rounded-[28px] shadow-suara-card p-5 sm:p-8">
         {/* ================= STEP 1: FORM REGISTER PENERIMA ================= */}
         {step === "form" && (
           <div>
@@ -157,7 +216,7 @@ export default function RegisterPenerima() {
                     setName(e.target.value);
                     if (errors.name) setErrors({ ...errors, name: undefined });
                   }}
-                  className={`w-full px-4 py-3 rounded-[16px] text-sm border-2 outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none transition-all ${
                     errors.name
                       ? "border-[#C5221F] bg-red-50/30 focus:border-[#C5221F]"
                       : "border-[#D5E3F5] hover:border-[#3DABFA] focus:border-[#013394] focus:ring-2 focus:ring-[#013394]/15"
@@ -184,7 +243,7 @@ export default function RegisterPenerima() {
                     setPhone(e.target.value);
                     if (errors.phone) setErrors({ ...errors, phone: undefined });
                   }}
-                  className={`w-full px-4 py-3 rounded-[16px] text-sm border-2 outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none transition-all ${
                     errors.phone
                       ? "border-[#C5221F] bg-red-50/30 focus:border-[#C5221F]"
                       : "border-[#D5E3F5] hover:border-[#3DABFA] focus:border-[#013394] focus:ring-2 focus:ring-[#013394]/15"
@@ -215,7 +274,7 @@ export default function RegisterPenerima() {
                     setEmail(e.target.value);
                     if (errors.email) setErrors({ ...errors, email: undefined });
                   }}
-                  className={`w-full px-4 py-3 rounded-[16px] text-sm border-2 outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none transition-all ${
                     errors.email
                       ? "border-[#C5221F] bg-red-50/30 focus:border-[#C5221F]"
                       : "border-[#D5E3F5] hover:border-[#3DABFA] focus:border-[#013394] focus:ring-2 focus:ring-[#013394]/15"
@@ -334,6 +393,12 @@ export default function RegisterPenerima() {
                   {errors.otp}
                 </p>
               )}
+              <p className="text-[11px] text-[#3A4B66]/85 mt-2.5 text-center bg-[#F7FAFE] border border-[#D5E3F5] rounded-xl px-3 py-2">
+                Mode prototipe: ketik 6 angka bebas (contoh{" "}
+                <span className="font-mono font-bold text-[#013394]">123456</span>
+                ), selain <span className="font-mono">482917</span> /{" "}
+                <span className="font-mono">000000</span>.
+              </p>
             </div>
 
             <div className="text-center text-xs text-[#3A4B66] mb-6">

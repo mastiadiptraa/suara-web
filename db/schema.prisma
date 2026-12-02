@@ -1,0 +1,198 @@
+// Skema Prisma tunggal untuk seluruh fitur SUARA (PostgreSQL untuk Vercel / Supabase / Neon)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  donatur
+  penerima
+  admin
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String?  @unique
+  phone         String?  @unique
+  role          UserRole @default(donatur)
+  totalDonation Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  donations      Donation[]
+  vouchers       Voucher[]
+  kycSubmissions KycSubmission[]
+  campaigns      Campaign[]
+}
+
+model OtpChallenge {
+  id         String    @id @default(cuid())
+  identifier String
+  code       String
+  purpose    String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([identifier, createdAt])
+}
+
+model Campaign {
+  id                String   @id
+  title             String
+  category          String
+  region            String
+  location          String
+  collectedAmount   Int      @default(0)
+  targetAmount      Int
+  daysLeft          Int      @default(30)
+  image             String
+  ownerName         String
+  ownerRole         String
+  businessCondition String   @db.Text
+  fundNeeds         String   @db.Text
+  isCompleted       Boolean  @default(false)
+  isEnded           Boolean  @default(false)
+  ownerUserId       String?
+  ownerUser         User?    @relation(fields: [ownerUserId], references: [id], onDelete: SetNull)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  donations        Donation[]
+  recipientUpdates RecipientUpdate[]
+  recipientDrafts  RecipientDraft[]
+}
+
+model Donation {
+  id             String   @id
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  campaignId     String
+  campaign       Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  amount         Int
+  operationalFee Int      @default(0)
+  businessShare  Int      @default(0)
+  personalShare  Int      @default(0)
+  method         String
+  status         String   @default("Berhasil")
+  displayDate    String
+  createdAt      DateTime @default(now())
+
+  @@index([campaignId, createdAt])
+  @@index([userId, createdAt])
+}
+
+model Voucher {
+  id          String   @id
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  partnerName String
+  validUntil  String
+  status      String   @default("Ditawarkan")
+  code        String
+  terms       String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model KycSubmission {
+  id                 String    @id @default(cuid())
+  userId             String?
+  user               User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  draftKey           String    @unique
+  status             String    @default("intro")
+  fullName           String    @default("")
+  nik                String    @default("")
+  ktpFileJson        String?   @db.Text
+  selfieFileJson     String?   @db.Text
+  businessName       String    @default("")
+  businessType       String    @default("")
+  businessAddress    String    @default("")
+  businessCondition  String    @default("") @db.Text
+  businessPhotoJson  String?   @db.Text
+  nib                String?
+  bank               String    @default("")
+  accountNumber      String    @default("")
+  accountHolder      String    @default("")
+  agreeTerms         Boolean   @default(false)
+  agreeDocumentation Boolean   @default(false)
+  submittedAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model RecipientUpdate {
+  id               String                 @id @default(cuid())
+  campaignId       String
+  campaign         Campaign               @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  updateType       String
+  stage            String
+  caption          String                 @db.Text
+  photoDate        String?
+  hasPeopleConsent Boolean                @default(true)
+  status           String                 @default("Menunggu tinjauan")
+  reviewNote       String?                @db.Text
+  displayDate      String
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+
+  photos RecipientUpdatePhoto[]
+
+  @@index([campaignId, createdAt])
+}
+
+model RecipientUpdatePhoto {
+  id         String          @id @default(cuid())
+  updateId   String
+  update     RecipientUpdate @relation(fields: [updateId], references: [id], onDelete: Cascade)
+  name       String
+  size       Int
+  mimeType   String
+  dataUrl    String          @db.Text
+  orderIndex Int             @default(0)
+
+  @@index([updateId])
+}
+
+model RecipientDraft {
+  id               String                @id @default(cuid())
+  campaignId       String
+  campaign         Campaign              @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  updateType       String
+  stage            String
+  caption          String                @default("") @db.Text
+  photoDate        String                @default("")
+  hasPeopleConsent Boolean               @default(true)
+  displayDate      String
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  photos RecipientDraftPhoto[]
+
+  @@index([campaignId, updatedAt])
+}
+
+model RecipientDraftPhoto {
+  id         String         @id @default(cuid())
+  draftId    String
+  draft      RecipientDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  name       String
+  size       Int
+  mimeType   String
+  dataUrl    String         @db.Text
+  orderIndex Int            @default(0)
+
+  @@index([draftId])
+}

@@ -72,23 +72,23 @@ export default function CampaignList() {
     (selectedBusinessType !== "Semua" ? 1 : 0);
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-5xl mx-auto min-h-dvh bg-[#F7FAFE] pb-28 text-[#12233F]">
       {/* App Bar */}
-      <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="p-1 -ml-1 text-[#013394] hover:bg-[#EAF3FC] rounded-full">
+      <div className="sticky top-0 md:static z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <Link href="/" className="p-1 -ml-1 text-[#013394] hover:bg-[#EAF3FC] rounded-full shrink-0">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
             </svg>
           </Link>
-          <h1 className="text-lg font-bold text-[#12233F]">Jelajahi Campaign</h1>
+          <h1 className="text-lg font-bold text-[#12233F] truncate">Jelajahi Campaign</h1>
         </div>
         <button
           onClick={() => {
             setIsLoading(true);
             setTimeout(() => setIsLoading(false), 500);
           }}
-          className="text-xs text-[#013394] font-medium hover:underline"
+          className="text-xs text-[#013394] font-medium hover:underline shrink-0"
         >
           Muat Ulang
         </button>
@@ -107,12 +107,13 @@ export default function CampaignList() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari nama usaha atau kata kunci"
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#D5E3F5] rounded-full focus:outline-none focus:border-[#013394] focus:ring-1 focus:ring-[#013394] transition-all shadow-sm"
+            className="w-full pl-10 pr-10 py-2.5 text-base sm:text-sm bg-white border border-[#D5E3F5] rounded-full focus:outline-none focus:border-[#013394] focus:ring-1 focus:ring-[#013394] transition-all shadow-sm"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
               className="absolute inset-y-0 right-3.5 flex items-center text-slate-400 hover:text-slate-600"
+              aria-label="Hapus pencarian"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -122,7 +123,7 @@ export default function CampaignList() {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           <button
             onClick={openFilter}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border transition-all shrink-0 ${
@@ -195,8 +196,8 @@ export default function CampaignList() {
 
         {/* Skeleton Loading State */}
         {isLoading && (
-          <div className="space-y-4">
-            {[1, 2].map((n) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[1, 2, 3].map((n) => (
               <div key={n} className="bg-white rounded-2xl p-4 border border-[#D5E3F5] animate-pulse space-y-3">
                 <div className="w-full h-40 bg-slate-200 rounded-xl" />
                 <div className="h-4 bg-slate-200 rounded w-1/3" />
@@ -252,14 +253,14 @@ export default function CampaignList() {
 
         {/* Campaign List */}
         {!isLoading && !hasError && filteredCampaigns.length > 0 && (
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredCampaigns.map((c) => {
               const progress = Math.min(100, Math.round((c.collectedAmount / c.targetAmount) * 100));
               return (
                 <Link
                   key={c.id}
                   href={`/campaign/${c.id}`}
-                  className="block bg-white rounded-2xl border border-[#D5E3F5] overflow-hidden hover:shadow-md transition-all group"
+                  className="flex flex-col bg-white rounded-2xl border border-[#D5E3F5] overflow-hidden hover:shadow-md transition-all group"
                 >
                   <div className="relative w-full h-44 bg-slate-100">
                     <Image
@@ -318,8 +319,8 @@ export default function CampaignList() {
 
       {/* Filter Bottom Sheet Modal */}
       {isFilterSheetOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-white rounded-t-3xl p-5 space-y-5 animate-in slide-in-from-bottom duration-300">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-5 max-h-[85dvh] overflow-y-auto animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-base font-bold text-[#12233F]">Filter Campaign</h2>
               <button

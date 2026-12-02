@@ -24,9 +24,9 @@ export default function VoucherView() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen bg-[#F7FAFE] pb-24 text-[#12233F]">
+    <div className="w-full max-w-md md:max-w-4xl mx-auto min-h-dvh bg-[#F7FAFE] pb-28 text-[#12233F]">
       {/* App Bar */}
-      <div className="sticky top-0 z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
+      <div className="sticky top-0 md:static z-30 bg-[#F7FAFE]/95 backdrop-blur-md px-4 py-3 border-b border-[#D5E3F5]/60 flex items-center justify-between">
         <Link
           href="/profil"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#013394]"
@@ -132,26 +132,26 @@ export default function VoucherView() {
               </p>
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {tabVouchers.map((v) => (
                 <div
                   key={v.id}
                   onClick={() => setSelectedVoucher(v)}
-                  className="bg-white p-3.5 rounded-2xl border border-[#D5E3F5] flex items-center justify-between hover:border-[#013394] transition-all cursor-pointer shadow-sm"
+                  className="bg-white p-3.5 rounded-2xl border border-[#D5E3F5] flex items-center justify-between gap-3 hover:border-[#013394] transition-all cursor-pointer shadow-sm"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="w-10 h-10 rounded-xl bg-[#EAF3FC] text-[#013394] flex items-center justify-center text-lg shrink-0">
                       🎟️
                     </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-[#12233F]">{v.title}</h4>
-                      <p className="text-[11px] text-slate-400">
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-[#12233F] truncate">{v.title}</h4>
+                      <p className="text-[11px] text-slate-400 truncate">
                         {v.partnerName} · s/d {v.validUntil}
                       </p>
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
                       v.status === "Tersedia"
                         ? "bg-emerald-50 text-emerald-700"
                         : v.status === "Dipakai"
@@ -171,7 +171,7 @@ export default function VoucherView() {
       {/* DETAIL VOUCHER MODAL (Screen 4) */}
       {selectedVoucher && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl">
+          <div className="w-full max-w-sm bg-white rounded-3xl p-6 space-y-4 shadow-2xl max-h-[85dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h4 className="text-sm font-bold text-[#12233F]">Detail Voucher</h4>
               <button onClick={() => setSelectedVoucher(null)} className="text-slate-400 p-1">
@@ -229,7 +229,7 @@ export default function VoucherView() {
       {/* KONFIRMASI TOLAK VOUCHER DIALOG (Screen 5) */}
       {rejectDialogVoucher && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="w-full max-w-xs bg-white rounded-3xl p-5 space-y-3 text-center shadow-2xl">
+          <div className="w-full max-w-xs bg-white rounded-3xl p-5 space-y-3 text-center shadow-2xl max-h-[85dvh] overflow-y-auto">
             <h4 className="text-base font-bold text-[#12233F]">Tolak voucher?</h4>
             <p className="text-xs text-[#3A4B66] leading-relaxed">
               Voucher ini akan berstatus Ditolak. Level dan badgemu tidak berubah.
