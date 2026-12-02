@@ -904,3 +904,119 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   RESPONSIVE MOBILE (LAYAR HP & TABLET)
+   ========================================= */
+@media (max-width: 768px) {
+
+  /* 1. Perkecil jarak pinggir container agar layar HP tidak sempit */
+  .suara-landing-root .lp-container {
+    padding: 0 20px;
+  }
+
+  /* 2. Rapikan Navbar & cegah tombol Masuk / Buat akun terlipat lonjong */
+  .suara-landing-root .lp-navbar {
+    padding-top: 18px;
+    padding-bottom: 16px;
+    gap: 10px;
+  }
+
+  .suara-landing-root .nav-left {
+    gap: 12px;
+  }
+
+  .suara-landing-root .nav-links {
+    display: none;
+    /* Sembunyikan link menu tengah di HP */
+  }
+
+  .suara-landing-root .brand-logo {
+    font-size: 18px;
+  }
+
+  .suara-landing-root .nav-actions {
+    gap: 8px;
+  }
+
+  .suara-landing-root .nav-actions .lp-btn-outline-white,
+  .suara-landing-root .nav-actions .lp-btn-yellow {
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  /* 3. Sesuaikan ukuran Hero Title & jarak konten */
+  .suara-landing-root .hero-wrapper {
+    min-height: auto;
+    padding-bottom: 32px;
+  }
+
+  .suara-landing-root .hero-content {
+    margin-top: 24px;
+    margin-bottom: 32px;
+  }
+
+  .suara-landing-root .hero-title {
+    font-size: 32px;
+    line-height: 1.22;
+  }
+
+  .suara-landing-root .hero-highlight {
+    padding: 2px 12px 4px;
+    border-radius: 10px;
+  }
+
+  .suara-landing-root .hero-subtitle {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .suara-landing-root .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .suara-landing-root .hero-cta-group .lp-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 4. Ubah bar kepercayaan & grid kartu menjadi 1 kolom vertikal di HP */
+  .suara-landing-root .trust-bar,
+  .suara-landing-root .steps-grid,
+  .suara-landing-root .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .suara-landing-root .trust-bar {
+    padding: 16px;
+  }
+
+  .suara-landing-root .trust-item {
+    justify-content: flex-start;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 12px;
+  }
+
+  .suara-landing-root .trust-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .suara-landing-root .tentang-header {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .suara-landing-root .section-title-blue {
+    font-size: 26px;
+  }
+
+  .suara-landing-root .step-card:not(:last-child)::after {
+    display: none;
+  }
+}
