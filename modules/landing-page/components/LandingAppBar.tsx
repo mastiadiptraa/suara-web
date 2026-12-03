@@ -46,19 +46,16 @@ export default function LandingAppBar({
 
           <ul className="nav-links">
             <li>
-              <a href="#tentang">Tentang</a>
+              <Link href="/tentang-kami">Tentang Kami</Link>
             </li>
             <li>
-              <a href="#transparansi">Transparansi</a>
+              <Link href="/cara-kerja">Cara Kerja</Link>
             </li>
             <li>
-              <a href="#campaign">Campaign</a>
+              <Link href="/faq">FAQ</Link>
             </li>
             <li>
-              <a href="#fitur">Fitur</a>
-            </li>
-            <li>
-              <Link href="/penerima">Penerima</Link>
+              <Link href="/campaign">Campaign</Link>
             </li>
           </ul>
         </div>
@@ -133,34 +130,34 @@ export default function LandingAppBar({
       {mobileMenuOpen && (
         <div className="lp-mobile-drawer">
           <div className="grid grid-cols-2 gap-2 pb-3 border-b border-white/15 text-xs font-semibold">
-            <a
-              href="#tentang"
+            <Link
+              href="/tentang-kami"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-xl bg-white/10 px-3 py-2.5 text-white hover:bg-white/20"
             >
-              Tentang SUARA
-            </a>
-            <a
-              href="#transparansi"
+              Tentang Kami
+            </Link>
+            <Link
+              href="/cara-kerja"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-xl bg-white/10 px-3 py-2.5 text-white hover:bg-white/20"
             >
-              Transparansi
-            </a>
-            <a
-              href="#campaign"
+              Cara Kerja
+            </Link>
+            <Link
+              href="/faq"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-xl bg-white/10 px-3 py-2.5 text-white hover:bg-white/20"
             >
-              Campaign Terkini
-            </a>
-            <a
-              href="#fitur"
+              FAQ
+            </Link>
+            <Link
+              href="/campaign"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-xl bg-white/10 px-3 py-2.5 text-white hover:bg-white/20"
             >
-              Fitur Utama
-            </a>
+              Campaign
+            </Link>
           </div>
 
           <div className="pt-3 space-y-2 text-xs font-semibold">
