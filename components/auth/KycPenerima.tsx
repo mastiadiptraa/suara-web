@@ -23,6 +23,7 @@ interface KycDraftData {
   nik: string;
   ktpFile: UploadedPhoto | null;
   selfieFile: UploadedPhoto | null;
+  disasterLetterUrl?: string | null;
   businessName: string;
   businessType: string;
   businessAddress: string;
@@ -45,6 +46,8 @@ export default function KycPenerima() {
   const [nik, setNik] = useState("3201123456789012");
   const [ktpFile, setKtpFile] = useState<UploadedPhoto | null>(null);
   const [selfieFile, setSelfieFile] = useState<UploadedPhoto | null>(null);
+  const [disasterLetterFile, setDisasterLetterFile] = useState<UploadedPhoto | null>(null);
+  const [disasterLetterUrl, setDisasterLetterUrl] = useState<string | null>(null);
 
   // Step 2: Data Usaha
   const [businessName, setBusinessName] = useState("Warung Sembako Bu Siti");
@@ -83,6 +86,16 @@ export default function KycPenerima() {
       if (parsed.nik !== undefined) setNik(parsed.nik);
       if (parsed.ktpFile !== undefined) setKtpFile(parsed.ktpFile);
       if (parsed.selfieFile !== undefined) setSelfieFile(parsed.selfieFile);
+      if (parsed.disasterLetterUrl) {
+        setDisasterLetterUrl(parsed.disasterLetterUrl);
+        setDisasterLetterFile({
+          id: "disaster-letter",
+          name: "surat-keterangan-bencana",
+          size: 0,
+          type: "application/pdf",
+          dataUrl: parsed.disasterLetterUrl,
+        });
+      }
       if (parsed.businessName !== undefined)
         setBusinessName(parsed.businessName);
       if (parsed.businessType !== undefined)
@@ -164,6 +177,7 @@ export default function KycPenerima() {
       nik,
       ktpFile,
       selfieFile,
+      disasterLetterUrl,
       businessName,
       businessType,
       businessAddress,
@@ -201,6 +215,7 @@ export default function KycPenerima() {
     nik,
     ktpFile,
     selfieFile,
+    disasterLetterUrl,
     businessName,
     businessType,
     businessAddress,
@@ -239,6 +254,9 @@ export default function KycPenerima() {
     }
     if (!selfieFile) {
       errors.selfieFile = "Foto selfie sambil memegang KTP wajib diunggah";
+    }
+    if (!disasterLetterUrl) {
+      errors.disasterLetterUrl = "Surat keterangan bencana wajib diunggah";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -330,6 +348,7 @@ export default function KycPenerima() {
           nik,
           ktpFile,
           selfieFile,
+          disasterLetterUrl,
           businessName,
           businessType,
           businessAddress,
@@ -355,6 +374,8 @@ export default function KycPenerima() {
   const handleResetDraft = () => {
     setKtpFile(null);
     setSelfieFile(null);
+    setDisasterLetterFile(null);
+    setDisasterLetterUrl(null);
     setBusinessPhoto(null);
     setAgreeTerms(false);
     setAgreeDocumentation(false);
@@ -587,6 +608,20 @@ export default function KycPenerima() {
                 }}
                 error={stepErrors.selfieFile}
                 captureMode="user"
+              />
+
+              <ImageUploadField
+                label="Surat Keterangan Bencana / Musibah dari Pemerintah Setempat"
+                helperText="Unggah surat keterangan resmi dari RT/RW, Kelurahan, Desa, atau BPBD setempat yang menerangkan bahwa Anda/lahan terdampak musibah. (Format PDF/JPG/PNG)"
+                emptyCtaLabel="Pilih Surat Keterangan (PDF/JPG/PNG)"
+                allowPdf
+                value={disasterLetterFile}
+                onChange={(photo) => {
+                  setDisasterLetterFile(photo);
+                  setDisasterLetterUrl(photo?.dataUrl ?? null);
+                  clearError("disasterLetterUrl");
+                }}
+                error={stepErrors.disasterLetterUrl}
               />
             </div>
 

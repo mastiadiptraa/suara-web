@@ -177,6 +177,7 @@ export function mapKycSubmission(row: PrismaKycSubmission) {
     nik: row.nik,
     ktpFile: safeParsePhoto(row.ktpFileJson),
     selfieFile: safeParsePhoto(row.selfieFileJson),
+    disasterLetterUrl: row.disasterLetterUrl || null,
     businessName: row.businessName,
     businessType: row.businessType,
     businessAddress: row.businessAddress,

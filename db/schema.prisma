@@ -115,6 +115,7 @@ model KycSubmission {
   nik                String    @default("")
   ktpFileJson        String?   @db.Text
   selfieFileJson     String?   @db.Text
+  disasterLetterUrl  String?   @db.Text
   businessName       String    @default("")
   businessType       String    @default("")
   businessAddress    String    @default("")

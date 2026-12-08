@@ -52,6 +52,7 @@ export const kycSaveSchema = z.object({
   nik: z.string().default(""),
   ktpFile: uploadedPhotoSchema.nullable().default(null),
   selfieFile: uploadedPhotoSchema.nullable().default(null),
+  disasterLetterUrl: z.string().nullable().optional().default(null),
   businessName: z.string().default(""),
   businessType: z.string().default(""),
   businessAddress: z.string().default(""),
