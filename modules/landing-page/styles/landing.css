@@ -109,8 +109,8 @@
 .suara-landing-root .hero-wrapper {
   position: relative;
   background:
-    linear-gradient(95deg, rgba(6, 26, 74, 0.96) 0%, rgba(11, 46, 122, 0.86) 48%, rgba(13, 56, 148, 0.4) 100%),
-    url('/images/hero-landscape.svg') center/cover no-repeat;
+    linear-gradient(90deg, rgba(1, 30, 90, 0.95) 0%, rgba(1, 43, 122, 0.75) 52%, rgba(1, 43, 122, 0) 100%),
+    url('/images/hero-bg.jpg') right center/cover no-repeat;
   color: #FFFFFF;
   min-height: 700px;
   display: flex;

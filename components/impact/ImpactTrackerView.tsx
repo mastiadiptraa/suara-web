@@ -58,7 +58,7 @@ export default function ImpactTrackerView({
           "Kondisi warung rusak parah setelah terendam banjir bandang (2 Nov 2026)",
       },
       {
-        src: "/images/pak-joko.svg",
+        src: "/images/campaign-pak-Karto.jpg",
         tag: "Sesudah",
         caption:
           "Pemberian etalase baru dan penataan kembali stok sembako (12 Nov 2026)",

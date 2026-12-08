@@ -307,8 +307,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           safeSetStorage("suara_user", data.user);
         }
         if (data.campaigns) {
-          setCampaigns(data.campaigns);
-          safeSetStorage("suara_campaigns", data.campaigns);
+          const syncedFromDb = (data.campaigns as Campaign[]).map((item) => {
+            const matched = defaultCampaigns.find((def) => def.id === item.id);
+            return matched ? { ...item, image: matched.image } : item;
+          });
+          setCampaigns(syncedFromDb);
+          safeSetStorage("suara_campaigns", syncedFromDb);
         }
         if (data.donations) {
           setDonations(data.donations);

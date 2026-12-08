@@ -120,7 +120,7 @@ export const SEED_CAMPAIGNS: SeedCampaignInput[] = [
     collectedAmount: 4900000,
     targetAmount: 15800000,
     daysLeft: 25,
-    image: "/images/pak-joko.svg",
+    image: "/images/campaign-pak-Karto.jpg",
     ownerName: "Pak Karto",
     ownerRole: "Petani padi · penerima manfaat terverifikasi",
     businessCondition:
