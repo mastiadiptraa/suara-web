@@ -4,6 +4,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import OtpInput from "./OtpInput";
+import LegalDocumentModal, {
+  type LegalDocType,
+} from "@/shared/components/LegalDocumentModal";
 import { useApp } from "@/context/AppContext";
 
 type RegisterStep = "form" | "otp" | "success" | "already_registered";
@@ -18,6 +21,7 @@ export default function RegisterDonatur() {
   const [name, setName] = useState("");
   const [identifier, setIdentifier] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [legalModalDoc, setLegalModalDoc] = useState<LegalDocType | null>(null);
 
   // Errors
   const [errors, setErrors] = useState<{
@@ -258,24 +262,47 @@ export default function RegisterDonatur() {
 
               {/* Checkbox Syarat & Ketentuan */}
               <div className="pt-1">
-                <label className="flex items-start gap-3 cursor-pointer group">
+                <div className="flex items-start gap-3">
                   <input
+                    id="register-donatur-agreed"
                     type="checkbox"
                     checked={agreed}
                     onChange={(e) => {
                       setAgreed(e.target.checked);
                       if (errors.agreed) setErrors({ ...errors, agreed: undefined });
                     }}
-                    className="mt-0.5 w-4 h-4 rounded text-[#013394] border-[#D5E3F5] focus:ring-[#013394]"
+                    className="mt-0.5 w-4 h-4 rounded text-[#013394] border-[#D5E3F5] focus:ring-[#013394] cursor-pointer"
                   />
-                  <span className="text-xs text-[#3A4B66] leading-relaxed">
-                    Saya menyetujui{" "}
-                    <span className="font-semibold text-[#013394] underline">
-                      Syarat dan Ketentuan
-                    </span>{" "}
-                    SUARA.
-                  </span>
-                </label>
+                  <div className="text-xs text-[#3A4B66] leading-relaxed">
+                    <label
+                      htmlFor="register-donatur-agreed"
+                      className="cursor-pointer"
+                    >
+                      Saya telah membaca dan menyetujui{" "}
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setLegalModalDoc("syarat-ketentuan")}
+                      className="font-semibold text-[#013394] underline hover:text-[#3DABFA] cursor-pointer"
+                    >
+                      Syarat &amp; Ketentuan
+                    </button>{" "}
+                    <span>serta </span>
+                    <button
+                      type="button"
+                      onClick={() => setLegalModalDoc("kebijakan-privasi")}
+                      className="font-semibold text-[#013394] underline hover:text-[#3DABFA] cursor-pointer"
+                    >
+                      Kebijakan Privasi
+                    </button>{" "}
+                    <label
+                      htmlFor="register-donatur-agreed"
+                      className="cursor-pointer"
+                    >
+                      yang berlaku.
+                    </label>
+                  </div>
+                </div>
                 {errors.agreed && (
                   <p className="text-xs text-[#C5221F] font-semibold mt-1 flex items-center gap-1">
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C5221F]" />
@@ -475,6 +502,14 @@ export default function RegisterDonatur() {
           </div>
         )}
       </div>
+      <LegalDocumentModal
+        docType={legalModalDoc}
+        onClose={() => setLegalModalDoc(null)}
+        onAgree={() => {
+          setAgreed(true);
+          if (errors.agreed) setErrors({ ...errors, agreed: undefined });
+        }}
+      />
     </div>
   );
 }

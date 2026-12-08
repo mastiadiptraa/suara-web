@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ImageUploadField from "@/shared/components/ImageUploadField";
 import type { UploadedPhoto } from "@/shared/utils/imageUpload";
+import LegalDocumentModal, {
+  type LegalDocType,
+} from "@/shared/components/LegalDocumentModal";
 
 type KycView =
   | "intro"
@@ -70,6 +73,7 @@ export default function KycPenerima() {
 
   // Step 4: Persetujuan
   const [agreeTerms, setAgreeTerms] = useState(false);
+  const [legalModalDoc, setLegalModalDoc] = useState<LegalDocType | null>(null);
   const [agreeDocumentation, setAgreeDocumentation] = useState(false);
 
   // Errors & submit state
@@ -204,7 +208,7 @@ export default function KycPenerima() {
           agreeTerms,
           agreeDocumentation,
         }),
-      }).catch(() => {});
+      }).catch(() => { });
     }, 700);
 
     return () => clearTimeout(syncTimer);
@@ -386,7 +390,7 @@ export default function KycPenerima() {
     } catch {
       // Ignore
     }
-    void fetch("/api/kyc", { method: "DELETE" }).catch(() => {});
+    void fetch("/api/kyc", { method: "DELETE" }).catch(() => { });
   };
 
   return (
@@ -541,11 +545,10 @@ export default function KycPenerima() {
                     clearError("fullName");
                   }}
                   placeholder="Contoh: Siti Aminah"
-                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${
-                    stepErrors.fullName
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${stepErrors.fullName
                       ? "border-[#C5221F] bg-red-50/30"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 />
                 {stepErrors.fullName && (
                   <p className="text-xs text-[#C5221F] font-semibold mt-1">
@@ -568,11 +571,10 @@ export default function KycPenerima() {
                     clearError("nik");
                   }}
                   placeholder="16 digit angka"
-                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none font-mono ${
-                    stepErrors.nik
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none font-mono ${stepErrors.nik
                       ? "border-[#C5221F] bg-red-50/30"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 />
                 <p className="text-xs text-[#3A4B66]/80 mt-1">
                   Sesuai e-KTP, 16 digit.
@@ -687,11 +689,10 @@ export default function KycPenerima() {
                     clearError("businessName");
                   }}
                   placeholder="Contoh: Warung Bu Siti"
-                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${
-                    stepErrors.businessName
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${stepErrors.businessName
                       ? "border-[#C5221F] bg-red-50/30"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 />
                 {stepErrors.businessName && (
                   <p className="text-xs text-[#C5221F] font-semibold mt-1">
@@ -710,11 +711,10 @@ export default function KycPenerima() {
                     setBusinessType(e.target.value);
                     clearError("businessType");
                   }}
-                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none bg-white ${
-                    stepErrors.businessType
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none bg-white ${stepErrors.businessType
                       ? "border-[#C5221F]"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 >
                   <option value="Kuliner / Warung Sembako">
                     Kuliner / Warung Sembako
@@ -752,11 +752,10 @@ export default function KycPenerima() {
                     clearError("businessAddress");
                   }}
                   placeholder="Jalan, kelurahan, kecamatan, kota"
-                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${
-                    stepErrors.businessAddress
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${stepErrors.businessAddress
                       ? "border-[#C5221F] bg-red-50/30"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 />
                 {stepErrors.businessAddress && (
                   <p className="text-xs text-[#C5221F] font-semibold mt-1">
@@ -777,11 +776,10 @@ export default function KycPenerima() {
                     clearError("businessCondition");
                   }}
                   placeholder="Ceritakan kondisi usahamu setelah bencana"
-                  className={`w-full px-4 py-2.5 rounded-[16px] text-base sm:text-sm border-2 outline-none ${
-                    stepErrors.businessCondition
+                  className={`w-full px-4 py-2.5 rounded-[16px] text-base sm:text-sm border-2 outline-none ${stepErrors.businessCondition
                       ? "border-[#C5221F] bg-red-50/30"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 />
                 {stepErrors.businessCondition && (
                   <p className="text-xs text-[#C5221F] font-semibold mt-1">
@@ -931,11 +929,10 @@ export default function KycPenerima() {
                     clearError("accountNumber");
                   }}
                   placeholder="Hanya angka"
-                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none font-mono ${
-                    stepErrors.accountNumber
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none font-mono ${stepErrors.accountNumber
                       ? "border-[#C5221F] bg-red-50/30"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 />
                 {stepErrors.accountNumber && (
                   <p className="text-xs text-[#C5221F] font-semibold mt-1">
@@ -956,11 +953,10 @@ export default function KycPenerima() {
                     clearError("accountHolder");
                   }}
                   placeholder="Sesuai nama di KTP"
-                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${
-                    stepErrors.accountHolder
+                  className={`w-full px-4 py-3 rounded-[16px] text-base sm:text-sm border-2 outline-none ${stepErrors.accountHolder
                       ? "border-[#C5221F] bg-red-50/30"
                       : "border-[#D5E3F5] focus:border-[#013394]"
-                  }`}
+                    }`}
                 />
                 {stepErrors.accountHolder && (
                   <p className="text-xs text-[#C5221F] font-semibold mt-1">
@@ -1072,28 +1068,43 @@ export default function KycPenerima() {
             </div>
 
             <div className="space-y-3 pt-1">
-              <label className="flex items-start gap-3 cursor-pointer">
+              <div className="flex items-start gap-3">
                 <input
+                  id="agree-terms-checkbox"
                   type="checkbox"
                   checked={agreeTerms}
                   onChange={(e) => {
                     setAgreeTerms(e.target.checked);
                     clearError("agreeTerms");
                   }}
-                  className="mt-0.5 w-4 h-4 rounded text-[#013394] border-[#D5E3F5] focus:ring-[#013394] shrink-0"
+                  className="mt-0.5 w-4 h-4 rounded text-[#013394] border-[#D5E3F5] focus:ring-[#013394] shrink-0 cursor-pointer"
                 />
                 <span className="text-xs text-[#3A4B66] leading-relaxed">
-                  Saya menyetujui{" "}
-                  <span className="font-semibold text-[#013394] underline">
-                    Syarat dan Ketentuan
-                  </span>{" "}
-                  serta{" "}
-                  <span className="font-semibold text-[#013394] underline">
-                    Kebijakan Perlindungan Data Pribadi
-                  </span>{" "}
-                  SUARA.
+                  <label htmlFor="agree-terms-checkbox" className="cursor-pointer">
+                    Saya telah membaca dan menyetujui{" "}
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModalDoc("syarat-ketentuan")}
+                    className="font-semibold text-[#013394] underline hover:text-[#3DABFA] cursor-pointer"
+                  >
+                    Syarat &amp; Ketentuan
+                  </button>
+                  <label htmlFor="agree-terms-checkbox" className="cursor-pointer">
+                    {" "}serta{" "}
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModalDoc("kebijakan-privasi")}
+                    className="font-semibold text-[#013394] underline hover:text-[#3DABFA] cursor-pointer"
+                  >
+                    Kebijakan Privasi
+                  </button>
+                  <label htmlFor="agree-terms-checkbox" className="cursor-pointer">
+                    {" "}yang berlaku.
+                  </label>
                 </span>
-              </label>
+              </div>
 
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
@@ -1440,6 +1451,14 @@ export default function KycPenerima() {
           </div>
         )}
       </div>
+      <LegalDocumentModal
+        docType={legalModalDoc}
+        onClose={() => setLegalModalDoc(null)}
+        onAgree={() => {
+          setAgreeTerms(true);
+          clearError("agreeTerms");
+        }}
+      />
     </div>
   );
 }
