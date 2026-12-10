@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
 
 const INTRO_SESSION_KEY = "suara_intro_seen";
 
@@ -66,28 +65,26 @@ export default function IntroScreen() {
       }}
     >
       <div className="relative flex flex-col items-center justify-center">
-        {/* Pendar cahaya lembut & lingkaran glassmorphism di belakang logo */}
+        {/* Pendar cahaya lembut tanpa tepi tegas di belakang logo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute h-64 w-64 rounded-full blur-2xl md:h-80 md:w-80"
+          className="pointer-events-none absolute h-72 w-72 rounded-full opacity-55 blur-3xl md:h-96 md:w-96"
           style={{
             background:
-              "radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(186, 222, 255, 0.35) 45%, rgba(61, 171, 250, 0) 75%)",
+              "radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(186, 222, 255, 0.25) 45%, rgba(61, 171, 250, 0) 75%)",
           }}
         />
         <div
-          className="relative flex items-center justify-center rounded-full border border-white/25 bg-white/90 p-8 shadow-2xl backdrop-blur-md md:p-10"
+          className="relative flex items-center justify-center"
           style={{
             animation: "suaraIntroFadeScale 0.7s ease-out both",
           }}
         >
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="/images/logo.png"
             alt="Logo SUARA"
-            width={220}
-            height={220}
-            className="h-32 w-auto object-contain md:h-40"
-            priority
+            className="h-36 w-auto object-contain drop-shadow-[0_10px_28px_rgba(255,255,255,0.25)] md:h-44"
           />
         </div>
       </div>
