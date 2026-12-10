@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import PublicPageShell from "@/modules/landing-page/components/PublicPageShell";
 
 export const metadata = {
@@ -9,11 +10,41 @@ export const metadata = {
 };
 
 const TEAM_MEMBERS = [
-  { name: "Amanda", role: "Tim SUARA · Kelompok 1 KIKD A" },
-  { name: "Ine", role: "Tim SUARA · Kelompok 1 KIKD A" },
-  { name: "Chika", role: "Tim SUARA · Kelompok 1 KIKD A" },
-  { name: "Rizqika", role: "Tim SUARA · Kelompok 1 KIKD A" },
-  { name: "Mastiadi", role: "Tim SUARA · Kelompok 1 KIKD A" },
+  {
+    name: "Amanda Putri Febriyanti",
+    role: "Scrum Master",
+    photo: "/images/team-amanda.jpg",
+    quote:
+      "Setiap kepedulian membawa harapan, setiap kontribusi membuka jalan untuk bangkit, dan setiap langkah kecil dapat menciptakan perubahan yang berarti.",
+  },
+  {
+    name: "Ine Nova Kirani",
+    role: "UI/UX Designer",
+    photo: "/images/team-ine.jpg",
+    quote:
+      "Setiap kepedulian layak menemukan jalannya untuk menjadi harapan dan perubahan.",
+  },
+  {
+    name: "Chika Ayu Prastiara Putri",
+    role: "System Analyst",
+    photo: "/images/team-chika.jpg",
+    quote:
+      "Understanding needs, designing solutions. Karena sistem yang baik berawal dari pemahaman yang tepat terhadap setiap kebutuhan.",
+  },
+  {
+    name: "Rizqika Mahiastari Putri",
+    role: "QA/Tester",
+    photo: "/images/team-rizqika.jpg",
+    quote:
+      "Every voice matters, every kindness counts, and every contribution creates hope.",
+  },
+  {
+    name: "Mastiadi Putra",
+    role: "Vibe Coder",
+    photo: "/images/team-mastiadi.jpg",
+    quote:
+      "Turning ideas into reality, one prompt at a time. Karena setiap ide punya potensi untuk diwujudkan menjadi sesuatu yang bermakna.",
+  },
 ];
 
 export default function TentangKamiPage() {
@@ -104,17 +135,30 @@ export default function TentangKamiPage() {
             {TEAM_MEMBERS.map((member) => (
               <div
                 key={member.name}
-                className="flex items-center gap-4 rounded-[22px] border border-[#D5E3F5] bg-white p-5 shadow-sm"
+                className="flex flex-col rounded-[22px] border border-[#D5E3F5] bg-white p-6 shadow-sm"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#013394] text-lg font-bold text-[#FEC028]">
-                  {member.name[0]}
+                <div className="flex items-center gap-4">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#D5E3F5] bg-[#EAF3FC]">
+                    <Image
+                      src={member.photo}
+                      alt={`${member.name}, ${member.role}`}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-[#12233F]">
+                      {member.name}
+                    </h3>
+                    <span className="mt-1 inline-block rounded-full bg-[#EAF3FC] px-3 py-0.5 text-xs font-semibold text-[#013394]">
+                      {member.role}
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-[#12233F]">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs text-[#3A4B66]">{member.role}</p>
-                </div>
+                <p className="mt-4 text-xs leading-relaxed text-[#3A4B66] italic">
+                  &ldquo;{member.quote}&rdquo;
+                </p>
               </div>
             ))}
           </div>
