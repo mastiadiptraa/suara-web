@@ -13,7 +13,7 @@ export default function LandingFooter() {
           <div className="footer-brand">
             <Link href="/" className="brand-logo" aria-label="SUARA - Beranda">
               <Image
-                src="/images/LOGO.png"
+                src="/images/logo.png"
                 alt="Logo SUARA"
                 width={120}
                 height={42}

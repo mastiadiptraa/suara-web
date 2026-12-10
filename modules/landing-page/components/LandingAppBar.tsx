@@ -35,7 +35,7 @@ export default function LandingAppBar({
         <div className="nav-left">
           <Link href="/" className="brand-logo" aria-label="SUARA - Beranda">
             <Image
-              src="/images/LOGO.png"
+              src="/images/logo.png"
               alt="Logo SUARA"
               width={120}
               height={42}
