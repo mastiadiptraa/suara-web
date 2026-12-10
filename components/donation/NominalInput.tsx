@@ -41,12 +41,8 @@ export default function NominalInput({ campaignId }: { campaignId: string }) {
       setErrorMsg("Nominal wajib diisi");
       return;
     }
-    if (typeof rawAmount !== "number" || isNaN(rawAmount)) {
-      setErrorMsg("Nominal harus berupa angka");
-      return;
-    }
-    if (rawAmount < 10000) {
-      setErrorMsg("Minimal donasi Rp10.000");
+    if (typeof rawAmount !== "number" || isNaN(rawAmount) || rawAmount <= 0) {
+      setErrorMsg("Nominal harus berupa angka lebih dari 0");
       return;
     }
     if (!agreed) {
@@ -112,8 +108,6 @@ export default function NominalInput({ campaignId }: { campaignId: string }) {
               className="w-full min-w-0 text-xl font-black text-[#12233F] bg-transparent focus:outline-none"
             />
           </div>
-
-          <div className="text-[11px] text-slate-400">Minimal donasi Rp10.000</div>
 
           {/* Quick amount chips */}
           <div className="grid grid-cols-2 gap-2 pt-1">
