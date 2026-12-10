@@ -3,6 +3,7 @@
 import React from "react";
 import "@/modules/landing-page/styles/landing.css";
 import { useLandingPage } from "@/modules/landing-page/hooks/useLandingPage";
+import IntroScreen from "@/modules/landing-page/components/IntroScreen";
 import HeroSection from "@/modules/landing-page/components/HeroSection";
 import AboutSection from "@/modules/landing-page/components/AboutSection";
 import StatsTrustSection from "@/modules/landing-page/components/StatsTrustSection";
@@ -31,6 +32,7 @@ export default function LandingPageView() {
 
   return (
     <div className="suara-landing-root flex min-h-screen flex-col">
+      <IntroScreen />
       <HeroSection isGuest={isGuest} userName={userName} />
 
       <main className="flex-1">
