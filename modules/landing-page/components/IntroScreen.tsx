@@ -64,29 +64,35 @@ export default function IntroScreen() {
           "radial-gradient(circle at 50% 45%, #0D3894 0%, #07215C 60%, #041438 100%)",
       }}
     >
-      <div className="relative flex flex-col items-center justify-center">
-        {/* Pendar cahaya lembut tanpa tepi tegas di belakang logo */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute h-72 w-72 rounded-full opacity-55 blur-3xl md:h-96 md:w-96"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(186, 222, 255, 0.25) 45%, rgba(61, 171, 250, 0) 75%)",
-          }}
-        />
-        <div
-          className="relative flex items-center justify-center"
+      <div className="flex max-w-md flex-col items-center">
+        {/* Judul Brand */}
+        <h1
+          className="text-4xl font-extrabold tracking-[0.2em] text-white md:text-5xl"
           style={{
             animation: "suaraIntroFadeScale 0.7s ease-out both",
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/logo.png"
-            alt="Logo SUARA"
-            className="h-36 w-auto object-contain drop-shadow-[0_10px_28px_rgba(255,255,255,0.25)] md:h-44"
-          />
-        </div>
+          SUARA
+        </h1>
+
+        {/* Garis pemisah aksen tipis */}
+        <div
+          aria-hidden="true"
+          className="my-4 h-[2px] w-16 rounded-full bg-[#FEC028]/90"
+          style={{
+            animation: "suaraIntroFadeScale 0.7s ease-out 0.2s both",
+          }}
+        />
+
+        {/* Tagline */}
+        <p
+          className="text-sm font-medium text-[#EAF2FF]/90 md:text-base"
+          style={{
+            animation: "suaraIntroFadeScale 0.7s ease-out 0.4s both",
+          }}
+        >
+          Bantu usaha bangkit, lanjutkan kebaikan.
+        </p>
       </div>
 
       {/* Petunjuk lewati di bagian bawah */}
