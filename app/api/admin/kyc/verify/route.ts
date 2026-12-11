@@ -54,8 +54,13 @@ export async function GET() {
     return NextResponse.json({ ok: true, submissions });
   } catch (err) {
     console.error("[GET /api/admin/kyc/verify] Error:", err);
+    const detail = err instanceof Error ? err.message : String(err);
     return NextResponse.json(
-      { ok: false, error: "Gagal memuat daftar pengajuan KYC.", submissions: [] },
+      {
+        ok: false,
+        error: `Gagal memuat daftar pengajuan KYC: ${detail}`,
+        submissions: [],
+      },
       { status: 500 }
     );
   }
@@ -151,8 +156,9 @@ export async function POST(request: Request) {
     });
   } catch (err) {
     console.error("[POST /api/admin/kyc/verify] Error:", err);
+    const detail = err instanceof Error ? err.message : String(err);
     return NextResponse.json(
-      { ok: false, error: "Gagal memproses verifikasi KYC." },
+      { ok: false, error: `Gagal memproses verifikasi KYC: ${detail}` },
       { status: 500 }
     );
   }
