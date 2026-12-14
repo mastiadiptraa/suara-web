@@ -26,6 +26,7 @@ export default function LandingPageView() {
     isLoginSheetOpen,
     handleRetryLoad,
     handleFeatureClick,
+    handleResetSimulation,
     closeLoginSheet,
     goToLogin,
   } = useLandingPage();
@@ -44,6 +45,7 @@ export default function LandingPageView() {
           campaigns={activeCampaigns}
           loadStatus={loadStatus}
           onRetry={handleRetryLoad}
+          onResetSimulation={handleResetSimulation}
         />
 
         <FeatureListSection onFeatureClick={handleFeatureClick} />

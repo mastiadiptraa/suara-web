@@ -157,6 +157,7 @@ interface AppContextType {
   sendRecipientDraft: (id: string) => void;
   deleteRecipientDraft: (id: string) => void;
   approveRecipientUpdate: (id: string) => void;
+  resetSimulation: () => void;
   getLevelInfo: (totalDonation: number) => {
     levelName: string;
     nextLevelName: string;
@@ -728,6 +729,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }).catch(() => {});
   }, []);
 
+  const resetSimulation = () => {
+    setCampaigns(defaultCampaigns);
+    setDonations(defaultDonations);
+    safeSetStorage("suara_campaigns", defaultCampaigns);
+    safeSetStorage("suara_donations", defaultDonations);
+  };
+
   const getLevelInfo = useCallback((totalDonation: number) => {
     if (totalDonation >= 10000000) {
       return {
@@ -828,6 +836,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         sendRecipientDraft,
         deleteRecipientDraft,
         approveRecipientUpdate,
+        resetSimulation,
         getLevelInfo,
         penerimaDraftsCount,
         setPenerimaDraftsCount: setLegacyDraftsCount,

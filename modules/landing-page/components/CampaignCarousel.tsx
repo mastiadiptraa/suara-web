@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Campaign } from "@/context/AppContext";
@@ -10,6 +10,7 @@ interface CampaignCarouselProps {
   campaigns: Campaign[];
   loadStatus: CampaignLoadStatus;
   onRetry: () => void;
+  onResetSimulation?: () => void;
 }
 
 function formatRupiah(amount: number): string {
@@ -24,7 +25,16 @@ export default function CampaignCarousel({
   campaigns,
   loadStatus,
   onRetry,
+  onResetSimulation,
 }: CampaignCarouselProps) {
+  const [resetDone, setResetDone] = useState(false);
+
+  const handleResetClick = () => {
+    if (!onResetSimulation) return;
+    onResetSimulation();
+    setResetDone(true);
+    window.setTimeout(() => setResetDone(false), 2000);
+  };
   return (
     <section id="campaign" className="section-campaign">
       <div className="lp-container">
@@ -161,6 +171,18 @@ export default function CampaignCarousel({
                 </article>
               );
             })}
+          </div>
+        )}
+
+        {onResetSimulation && (
+          <div className="mt-6 flex justify-end">
+            <button
+              type="button"
+              onClick={handleResetClick}
+              className="rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#64748B] transition-colors hover:border-[#0D3894] hover:text-[#0D3894]"
+            >
+              {resetDone ? "Simulasi direset ✓" : "Reset Simulasi"}
+            </button>
           </div>
         )}
       </div>

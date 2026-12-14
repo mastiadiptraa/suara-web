@@ -13,6 +13,7 @@ interface UseLandingPageReturn {
   isLoginSheetOpen: boolean;
   handleRetryLoad: () => void;
   handleFeatureClick: (feature: FeatureItem) => void;
+  handleResetSimulation: () => void;
   closeLoginSheet: () => void;
   goToLogin: () => void;
 }
@@ -24,7 +25,7 @@ interface UseLandingPageReturn {
  */
 export function useLandingPage(): UseLandingPageReturn {
   const router = useRouter();
-  const { user, campaigns } = useApp();
+  const { user, campaigns, resetSimulation } = useApp();
 
   const [loadStatus, setLoadStatus] = useState<CampaignLoadStatus>("success");
   const [isLoginSheetOpen, setIsLoginSheetOpen] = useState<boolean>(false);
@@ -73,6 +74,7 @@ export function useLandingPage(): UseLandingPageReturn {
     isLoginSheetOpen,
     handleRetryLoad,
     handleFeatureClick,
+    handleResetSimulation: resetSimulation,
     closeLoginSheet,
     goToLogin,
   };
